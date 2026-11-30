@@ -10,9 +10,17 @@ const fragen = [
   ], 'faq-daten'],
   ['Was kostet Talmiro?', 'Regulär 129 € im Monat für einen Einzelnutzer, einmalige Einrichtung 390 € (Instanz, Datenübernahme, Logo und Farben, Einrichtung in Claude). Pilotkunden zahlen keine Einrichtung, testen 3 Monate kostenlos und zahlen danach 79 € im Monat, für 12 Monate garantiert. Monatlich kündbar. Kein Erfolgshonorar pro Vermittlung. Das Claude-Konto ist nicht enthalten. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'],
   ['Sieht Talmiro aus wie mein Unternehmen?', 'Ja. Weboberfläche und Verwaltung erhalten Ihr Logo, Ihre Farben und Schriften, im hellen und im dunklen Modus. Die Stellenseiten erscheinen im Design Ihrer Website, auf Deutsch und Englisch. Die Anpassung übernehmen wir bei der Einrichtung.'],
-  ['Kann ich meine bestehenden Kontakte übernehmen?', 'Ja. Lebensläufe lesen Sie einfach ein. Kandidaten, Firmen und Ansprechpartner aus Ihrem bisherigen System übernehmen wir bei der Einrichtung per CSV- oder Excel-Export, inklusive Dublettenprüfung. [STATUS: Import in Vorbereitung] Ein Import Ihrer LinkedIn-Kontakte folgt.'],
+  ['Kann ich meine bestehenden Kontakte übernehmen?', {
+    vor: 'Ja. Lebensläufe lesen Sie einfach ein. Kandidaten aus Ihrem bisherigen System übernehmen wir bei der Einrichtung per CSV- oder Excel-Export, mit Spaltenzuordnung, Probelauf, Dublettenprüfung und der Möglichkeit, den Import rückgängig zu machen. Firmen und Ansprechpartner folgen',
+    nach: 'Ein Import Ihrer LinkedIn-Kontakte folgt.',
+  }],
   ['Was machen die Agenten – handeln sie ohne mich?', 'Nein. Agenten bereiten vor und schlagen vor. Versand, Änderungen und Absagen gibt es nur nach Ihrer Bestätigung, mit Stopp-Fenster.'],
   ['Verschickt Talmiro etwas von selbst?', 'Nein. Alles, was nach außen geht, braucht Ihre Bestätigung – und lässt sich im Stopp-Fenster noch zurückholen.'],
+  ['Was passiert, wenn etwas schiefgeht?', [
+    ['Unklarer Versand', 'Kommt beim Senden keine klare Antwort des Mailservers, bleibt die Nachricht markiert und wird nie automatisch erneut gesendet. Sie sehen sie im Admin und im Morgen-Briefing und entscheiden nach dem Nachsehen.'],
+    ['Stopp-Fenster', 'Was nach außen geht, lässt sich bis zum Versand noch zurückholen.'],
+    ['Störungsmeldung', 'Auf Wunsch meldet Talmiro Störungen im Betrieb (zum Beispiel ein ausgefallener Dienst oder eine fehlgeschlagene Sicherung) an den Betreiber; Sie können eine Störung auch selbst im Chat melden. Die Meldung enthält nur Betriebsdaten wie Version, Prüfergebnisse und Zähler, keine Kandidaten- oder Kundendaten. Fällt der Mailversand selbst aus, kommt auch diese Meldung nicht.'],
+  ], 'faq-stoerung'],
 ];
 ---
 <section id="faq" class="faq" aria-labelledby="faq-titel">
@@ -23,7 +31,9 @@ const fragen = [
         <summary>{f}</summary>
         {Array.isArray(a)
           ? <ul class="faq-liste">{a.map(([t, x]) => <li><strong>{t}:</strong> {x}</li>)}</ul>
-          : <p>{a}</p>}
+          : typeof a === 'string'
+            ? <p>{a}</p>
+            : <p>{a.vor} <span class="marke-geplant">In Vorbereitung</span>. {a.nach}</p>}
       </details>
     ))}
   </div>

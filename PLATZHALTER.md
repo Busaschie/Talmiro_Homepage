@@ -9,9 +9,7 @@ Impressum und Datenschutzhinweise sind mit der Fassung von Niko vom 20.11.2026 v
 
 ## Inhalt (Startseite)
 
-| Platzhalter | Ort |
-|---|---|
-| `[STATUS: Import in Vorbereitung]` | `Faq.astro` („Kann ich meine bestehenden Kontakte übernehmen?“) |
+- Aussagen zu Störungsmeldung und Betriebsdaten vor dem Livegang von Niko prüfen (Abgleich mit AVV und Datenschutzerklärung).
 
 ## Medien (Platzhalter)
 
