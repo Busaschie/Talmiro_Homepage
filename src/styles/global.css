@@ -318,18 +318,19 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .hero .wrap { position: relative; z-index: 1; }
 @media (max-width: 640px) { .hero::before { width: 90vw; left: -25%; top: 30%; } }
 /* Textblock und Handy-Mockup oben bündig (Oberkante Kicker = Oberkante Mockup) */
-.hero .wrap { padding: 88px 24px 96px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px; }
+.hero .wrap { padding: 44px 24px 96px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px; }
 .hero-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-self: flex-start; }
 .eyebrow { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--link); line-height: 1.2; }
 .hero h1 { margin: 0; font-size: clamp(40px, 8vw, 64px); line-height: 1.1; font-weight: 800; color: var(--titel); }
 .lead { margin: 0; font-size: 20px; line-height: 1.55; color: var(--text-2); max-width: 600px; }
 .hero-knoepfe { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
 .hero-hinweis { margin: 0; font-size: 14px; color: var(--text-3); }
+.hero-video-text { margin: 0; max-width: 52ch; font-size: 16px; line-height: 1.6; color: var(--text-2); }
 /* Handy-Rahmen (Hero-Video, Einblicke): Rahmen navy, Schirm im Seitenverhältnis 9:16 */
 .telefon-schirm { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; background: var(--geraet-schirm); }
-.telefon-schirm.mit-video { aspect-ratio: 626 / 1050; background: var(--telefon-rahmen); }
+.telefon-schirm.mit-video { aspect-ratio: 480 / 1032; background: var(--telefon-rahmen); }
 .hero-video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-.video-leiste { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
+.video-leiste { position: absolute; left: 8px; right: 8px; top: 12px; display: flex; align-items: center; justify-content: flex-start; gap: 4px; pointer-events: none; }
 .video-leiste[hidden] { display: none; }
 .video-leiste > * { pointer-events: auto; }
 .video-knopf { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--video-knopf-bg); color: var(--video-knopf-text); cursor: pointer; }
@@ -426,7 +427,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .kontrolle { background: var(--flaeche); }
 .kontrolle .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
 .kontrolle-kopf { flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px; }
-.kontrolle-raster { flex: 999 1 560px; min-width: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.kontrolle-raster { flex: 999 1 560px; min-width: 0; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+/* Acht Karten: nur 1 oder 2 Spalten, damit die letzte Reihe nie ungleich ist */
+@media (min-width: 560px) { .kontrolle-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .regel { background: var(--karte); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
 .regel h3 { margin: 0; font-size: 18px; color: var(--titel); }
 .regel p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-2); }

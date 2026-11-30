@@ -21,6 +21,7 @@ const UNTERTITEL_DATEI = '/media/demo-video.de.vtt';
         <a href="#ablauf" class="knopf knopf-gross knopf-rand">So funktioniert es</a>
       </div>
       <p class="hero-hinweis">Pilotphase · begrenzte Plätze · persönliche Einrichtung</p>
+      <p class="hero-video-text">Im Video sehen Sie, wie Sie per Sprache eine neue Firma und einen Auftrag anlegen und den Vertrag vorbereiten. Talmiro fragt bei jedem Schritt nach, und nichts geht nach außen, ohne dass Sie Ja sagen. Alle Namen und Daten im Video sind erfunden.</p>
     </div>
     <div class="hero-bild" data-reveal>
       <div class="telefon">
@@ -37,10 +38,10 @@ const UNTERTITEL_DATEI = '/media/demo-video.de.vtt';
             controls
             playsinline
             preload="none"
-            width="626"
-            height="1050"
+            width="480"
+            height="1032"
             poster={POSTER}
-            aria-label="Demo-Video: Kandidatenabfrage per Sprache in Talmiro"
+            aria-label="Demo-Video: Firma, Auftrag und Vertrag per Sprache in Talmiro anlegen"
           >
             <source src={VOLL} type="video/mp4" />
             {UNTERTITEL && <track kind="captions" srclang="de" label="Deutsch" src={UNTERTITEL_DATEI} />}

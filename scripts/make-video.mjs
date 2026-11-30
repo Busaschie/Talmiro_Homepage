@@ -1,11 +1,13 @@
 // Bereitet das Demo-Video auf (wiederholbar). Aufruf:
-//   npm run video -- [<Quelldatei>] [--teaser-start s] [--teaser-dauer s] [--poster s]
+//   npm run video -- [<Quelldatei>] [--teaser-start s] [--teaser-dauer s] [--poster s] [--crop b:h:x:y]
 //
 //   Quelle (Standard): _entwurf/demo-video.mp4  (H.264 + AAC, beliebiges Seitenverhältnis)
 //   Ausgabe in public/media/:
-//     hero-vorschau.mp4 / .webm  stumme Vorschau, Breite 540 px, <= 3 MB (Schleife im Hero)
+//     hero-vorschau.mp4 / .webm  stumme Vorschau, Breite höchstens 540 px, <= 3 MB (Schleife im Hero)
 //     hero-voll.mp4              Vollfassung mit Ton, Breite 720 px (höchstens Originalbreite), AAC, <= 15 MB (nur bei Klick geladen)
 //     hero-poster.webp           Standbild (Standard: Sekunde 20 der Quelle)
+//
+//   --crop b:h:x:y             Ausschnitt in Originalpixeln (ffmpeg crop), vor dem Skalieren, für alle Ausgaben
 //
 // Vorschau und Vollfassung: H.264 (main, yuv420p, +faststart, -preset veryfast). Der CRF steigt schrittweise,
 // bis die Datei klein genug ist. ffmpeg wird gesucht: Umgebungsvariable FFMPEG, PATH, winget-Paketordner.
@@ -29,6 +31,8 @@ const posterSek = Number(wert('poster', '20'));
 for (const [n, v] of [['teaser-start', teaserStart], ['teaser-dauer', teaserDauer], ['poster', posterSek]]) {
   if (!Number.isFinite(v) || v < 0) throw new Error(`--${n} muss eine Zahl >= 0 sein`);
 }
+const crop = wert('crop', null);
+if (crop !== null && !/^\d+:\d+:\d+:\d+$/.test(crop)) throw new Error('--crop erwartet b:h:x:y in ganzen Pixeln, z. B. 480:1080:720:0');
 const quelle = args[0] ?? '_entwurf/demo-video.mp4';
 const aus = 'public/media';
 const VORSCHAU_MAX = 3_000_000;
@@ -84,9 +88,12 @@ const crfListe = (von, bis, schritt = 2) => { const l = []; for (let c = von; c 
 console.log(`Quelle: ${quelle} (${mb(statSync(quelle).size)})`);
 console.log(`Vorschau: ab ${teaserStart} s, ${teaserDauer} s lang`);
 
-// a) Vorschau ohne Ton: Breite 540 px (gerade Höhe), MP4 + WebM
+// Filterkette: erst (optional) beschneiden, dann skalieren. Nie hochskalieren.
+const filter = (maxBreite) => ['-vf', [crop && `crop=${crop}`, `scale=w='min(${maxBreite},iw)':h=-2`].filter(Boolean).join(',')];
+
+// a) Vorschau ohne Ton: Breite höchstens 540 px (gerade Höhe), MP4 + WebM
 const schnitt = ['-ss', String(teaserStart), '-t', String(teaserDauer), '-i', quelle];
-const skala540 = ['-vf', 'scale=540:-2'];
+const skala540 = filter(540);
 let ziel = join(aus, 'hero-vorschau.mp4');
 kodiere(ziel, VORSCHAU_MAX, crfListe(20, 40), (crf) => [...schnitt, ...skala540, '-an', ...h264, '-crf', String(crf), ziel]);
 
@@ -96,16 +103,16 @@ kodiere(ziel, VORSCHAU_MAX, crfListe(28, 48, 3), (crf) => [
   '-row-mt', '1', '-deadline', 'good', '-cpu-used', '3', '-pix_fmt', 'yuv420p', ziel,
 ]);
 
-// b) Vollfassung mit Ton: Breite 720 px, nie größer als das Original, AAC 112 kbit/s (Stereo bleibt Stereo)
+// b) Vollfassung mit Ton: Breite höchstens 720 px, nie größer als das Original, AAC 112 kbit/s (Stereo bleibt Stereo)
 ziel = join(aus, 'hero-voll.mp4');
 kodiere(ziel, VOLL_MAX, crfListe(20, 40), (crf) => [
-  '-i', quelle, '-vf', "scale=w='min(720,iw)':h=-2", ...h264, '-crf', String(crf),
+  '-i', quelle, ...filter(720), ...h264, '-crf', String(crf),
   '-c:a', 'aac', '-b:a', '112k', ziel,
 ]);
 
 // c) Poster (WebP) in der Breite der Vorschau
 ziel = join(aus, 'hero-poster.webp');
-lauf(['-ss', String(posterSek), '-i', quelle, '-frames:v', '1', '-vf', 'scale=540:-2', '-c:v', 'libwebp', '-quality', '78', ziel]);
+lauf(['-ss', String(posterSek), '-i', quelle, '-frames:v', '1', ...skala540, '-c:v', 'libwebp', '-quality', '78', ziel]);
 console.log(`  hero-poster.webp: ${mb(statSync(ziel).size)}`);
 
 console.log('Fertig:');
