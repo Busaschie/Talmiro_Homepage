@@ -103,17 +103,33 @@ räumt auf. Es bricht ab, wenn schon eine `kontakt.config.php` im Projektordner 
 
 ## Hero-Video (Handy-Rahmen)
 
-- Quelle: `_entwurf/demo-video-neu.mp4` (480 × 1080, 4:9, 7:37 min; bleibt lokal, nicht im Repository). Erzeugt werden in `public/media/`:
-  - `hero-vorschau.mp4` und `.webm`: stumme Vorschau, Breite höchstens 540 px (nie hochskaliert), höchstens 3 MB (Schleife im Handy-Rahmen),
-  - `hero-voll.mp4`: Vollfassung mit Ton (AAC 112 kbit/s), Breite höchstens 720 px (nie hochskaliert), höchstens 15 MB,
-  - `hero-poster.webp`: Standbild.
-- Neu erzeugen (braucht ffmpeg, z. B. `winget install Gyan.FFmpeg`): `npm run video -- <datei> [--teaser-start s] [--teaser-dauer s] [--poster s] [--crop b:h:x:y]`.
-  Aktueller Stand: `npm run video -- _entwurf/demo-video-neu.mp4 --teaser-start 55 --teaser-dauer 20 --poster 60 --crop 480:1032:0:48`.
-  `--crop` schneidet vor dem Skalieren einen Ausschnitt in Originalpixeln aus (Breite, Höhe, links, oben), für Vorschau, Vollfassung und Poster; bei der aktuellen Quelle werden damit 48 px leerer Rand oben abgeschnitten.
+- Drei Videos zur Auswahl. Die Quellen (480 × 1080) liegen in `_entwurf/` und bleiben lokal, nicht im Repository:
+
+  | Knopf | Quelle | Dateien in `public/media/` |
+  |---|---|---|
+  | Auftrag (beim Laden im Handy) | `auftrag-fertig.mp4` (3:25 min) | `auftrag-*` |
+  | Firma & Vertrag | `demo-video-neu.mp4` (7:37 min) | `hero-*` (Standardname, deshalb nicht umbenannt) |
+  | Absage | `absage-final.mp4` (2:56 min) | `absage-*` |
+
+  Je Video werden erzeugt:
+  - `<name>-vorschau.mp4` und `.webm`: stumme Vorschau, Breite höchstens 540 px (nie hochskaliert), höchstens 3 MB (Schleife im Handy-Rahmen),
+  - `<name>-voll.mp4`: Vollfassung mit Ton (AAC 112 kbit/s), Breite höchstens 720 px (nie hochskaliert), höchstens 15 MB,
+  - `<name>-poster.webp`: Standbild.
+- Neu erzeugen (braucht ffmpeg, z. B. `winget install Gyan.FFmpeg`): `npm run video -- <datei> [--name präfix] [--teaser-start s] [--teaser-dauer s] [--poster s] [--crop b:h:x:y]`. Ohne `--name` heißen die Dateien `hero-*`.
+  Aktueller Stand:
+
+  ```powershell
+  npm run video -- _entwurf/auftrag-fertig.mp4 --name auftrag --teaser-start 55 --teaser-dauer 20 --poster 76 --crop 480:1032:0:48
+  npm run video -- _entwurf/demo-video-neu.mp4 --teaser-start 55 --teaser-dauer 20 --poster 60 --crop 480:1032:0:48
+  npm run video -- _entwurf/absage-final.mp4 --name absage --teaser-start 108 --teaser-dauer 20 --poster 129 --crop 480:1032:0:48
+  ```
+
+  `--crop` schneidet vor dem Skalieren einen Ausschnitt in Originalpixeln aus (Breite, Höhe, links, oben), für Vorschau, Vollfassung und Poster; bei den aktuellen Quellen werden damit 48 px leerer Rand oben abgeschnitten.
   Ohne Angaben: Quelle `_entwurf/demo-video.mp4`, Vorschau ab Sekunde 5 für 20 Sekunden, Poster bei Sekunde 20. Alle Fassungen: H.264 (+faststart, `-preset veryfast`); der CRF steigt, bis die Größengrenze eingehalten ist.
-- Verhalten (`src/components/Hero.astro`): Die Vorschau spielt stumm in Schleife, nur wenn sie zu mehr als der Hälfte sichtbar ist und der Tab sichtbar ist; nicht bei `prefers-reduced-motion` (dann Poster). Der runde Knopf pausiert/setzt fort. Der Knopf „Mit Ton ansehen“ lädt erst jetzt die Vollfassung, startet sie mit Ton von vorn und zeigt die Steuerelemente des Browsers (Lautstärke, Zeitleiste, Vollbild). Beim Ende geht es zurück zur Vorschau. Die Vollfassung pausiert beim Herausscrollen nicht. Der Handy-Schirm hat das Seitenverhältnis des Videos (480 / 1032, in `global.css` bei `.telefon-schirm.mit-video` und im `width`/`height` von `Hero.astro` anpassen, wenn ein Video mit anderem Format kommt); das Video füllt ihn exakt.
+- Auswahl: Die Liste `VIDEOS` in `src/components/Hero.astro` (Reihenfolge nur dort; Titel, Satz, Dateien) erzeugt die Knöpfe unter dem Hero-Text; bis 640 px zeigen sie nur den Titel. Beim Laden wird nur das erste Video geholt, die anderen erst bei Auswahl. Ein Klick spielt die Vollfassung mit Ton ab, von vorn (ein bereits laufendes Video startet nicht neu); ist das Handy weniger als halb zu sehen, scrollt die Seite hin. Ohne JavaScript sind die Knöpfe ausgeblendet.
+- Verhalten: Die Vorschau spielt stumm in Schleife, nur wenn sie zu mehr als der Hälfte sichtbar ist und der Tab sichtbar ist; nicht bei `prefers-reduced-motion` (dann Poster). Der runde Knopf pausiert/setzt fort. Der Knopf „Mit Ton ansehen“ lädt erst jetzt die Vollfassung, startet sie mit Ton von vorn und zeigt die Steuerelemente des Browsers (Lautstärke, Zeitleiste, Vollbild). Beim Ende geht es zurück zur Vorschau. Die Vollfassung pausiert beim Herausscrollen nicht. Der Handy-Schirm hat das Seitenverhältnis des Videos (480 / 1032, in `global.css` bei `.telefon-schirm.mit-video` und im `width`/`height` von `Hero.astro` anpassen, wenn ein Video mit anderem Format kommt); das Video füllt ihn exakt.
 - Ohne JavaScript zeigt die Seite die Vollfassung mit Steuerelementen und Poster; sie wird auch dann erst auf Klick geladen (`preload="none"`).
-- Untertitel: Platzhalterdatei `public/media/demo-video.de.vtt`. Der `<track>` wird erst ausgeliefert, wenn in `Hero.astro` `UNTERTITEL = true` steht (nach Eintragen der Texte).
+- Untertitel: Platzhalterdatei `public/media/demo-video.de.vtt`. Der `<track>` wird erst ausgeliefert, wenn in `Hero.astro` `UNTERTITEL = true` steht (nach Eintragen der Texte), und nur beim Video „Firma & Vertrag“.
 - Auf dem Server: `.htaccess` setzt `media-src 'self'`, MIME-Typen und 1 Tag Cache für `/media/` (feste Dateinamen, damit ein getauschtes Video bald erscheint). Das große Video wird per HTTP-Range gestreamt: Apache beantwortet Range-Anfragen von selbst, dafür ist nichts einzustellen.
 
 ## Wasserzeichen im Hero
