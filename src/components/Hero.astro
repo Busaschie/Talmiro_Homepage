@@ -53,6 +53,7 @@ const START = VIDEOS[0];
       <!-- Ohne JavaScript ausgeblendet: dann gibt es nur das erste Video mit eigenen Steuerelementen. -->
       <div class="video-wahl" role="group" aria-label="Demo-Video auswählen" hidden>
         {VIDEOS.map((v, i) => (
+          <div class="video-wahl-zeile">
           <button
             type="button"
             aria-pressed={i === 0 ? 'true' : 'false'}
@@ -64,8 +65,9 @@ const START = VIDEOS[0];
             data-untertitel={v.untertitel}
           >
             <span class="video-wahl-titel">{v.titel}</span>
-            <span class="video-wahl-satz">{v.satz}</span>
           </button>
+          <span class="video-wahl-satz">{v.satz}</span>
+          </div>
         ))}
       </div>
     </div>

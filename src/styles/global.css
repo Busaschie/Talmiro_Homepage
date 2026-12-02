@@ -330,16 +330,19 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .hero-hinweis { margin: 0; font-size: 14px; color: var(--text-3); }
 .video-wahl { display: flex; flex-direction: column; gap: 10px; max-width: 56ch; }
 .video-wahl[hidden] { display: none; }
-.video-wahl button { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 10px 16px; border: 2px solid var(--feld-rand); border-radius: 12px; background: var(--karte); color: var(--text-2); font: inherit; font-size: 15px; line-height: 1.45; text-align: left; cursor: pointer; }
+.video-wahl-zeile { display: flex; align-items: center; gap: 14px; }
+.video-wahl-satz { font-size: 15px; line-height: 1.45; color: var(--text-2); }
+.video-wahl button { flex: none; display: inline-block; padding: 12px 20px; border: 2px solid var(--feld-rand); border-radius: 10px; background: var(--karte); color: var(--text-2); font: inherit; font-weight: 600; font-family: var(--font-t); line-height: 1.2; text-align: center; white-space: nowrap; cursor: pointer; }
 .video-wahl button:hover { border-color: var(--knopf-bg); }
 .video-wahl button[aria-pressed='true'] { border-color: var(--knopf-bg); background: var(--knopf-video-bg); color: var(--titel); }
-.video-wahl-titel { font-weight: 700; color: var(--titel); }
+.video-wahl-titel { color: var(--titel); }
 .video-wahl button[aria-pressed='true'] .video-wahl-titel { color: var(--titel); }
 @media (forced-colors: active) { .video-wahl button[aria-pressed='true'] { border: 5px solid Highlight; } }
 /* Schmale Fenster: nur die Titel, nebeneinander und bei Platzmangel in neuer Zeile (Wörter brechen nicht um) */
 @media (max-width: 640px) {
   .video-wahl { flex-direction: row; flex-wrap: wrap; gap: 8px; }
-  .video-wahl button { flex: 1 1 auto; align-items: center; justify-content: center; padding: 8px 12px; white-space: nowrap; }
+  .video-wahl-zeile { display: contents; }
+  .video-wahl button { flex: 1 1 auto; padding: 10px 14px; }
   .video-wahl-satz { display: none; }
 }
 /* Handy-Rahmen (Hero-Video, Einblicke): Rahmen navy, Schirm im Seitenverhältnis 9:16 */
