@@ -18,21 +18,24 @@ const VIDEOS = [
   {
     id: 'auftrag',
     titel: 'Auftrag',
-    satz: 'Eine Person dem Auftrag zuordnen und ihr Profil versenden. 3min 44sek',
+    satz: 'Eine Person dem Auftrag zuordnen und ihr Profil versenden.',
+    dauer: '3min 44sek',
     untertitel: undefined,
     ...medien('auftrag'),
   },
   {
     id: 'absage',
     titel: 'Absage',
-    satz: 'Eine Absage vorbereiten und erst nach Ihrer Freigabe senden. 2min 55sek',
+    satz: 'Eine Absage vorbereiten und erst nach der Freigabe senden.',
+    dauer: '2min 55sek',
     untertitel: undefined,
     ...medien('absage'),
   },
   {
     id: 'firma',
     titel: 'Firma & Vertrag',
-    satz: 'Neue Firma, Auftrag und Vertrag vorbereiten. 7min 35sek',
+    satz: 'Neue Firma, Auftrag und Vertrag vorbereiten.',
+    dauer: '7min 35sek',
     untertitel: UNTERTITEL ? UNTERTITEL_DATEI : undefined,
     ...medien('hero'),
   },
@@ -66,7 +69,7 @@ const START = VIDEOS[0];
           >
             <span class="video-wahl-titel">{v.titel}</span>
           </button>
-          <span class="video-wahl-satz">{v.satz}</span>
+          <span class="video-wahl-satz"><em>Demo-Video rechts: </em>{v.satz}<span class="video-wahl-dauer">{v.dauer}</span></span>
           </div>
         ))}
       </div>
