@@ -16,6 +16,11 @@ const fragen = [
   }],
   ['Was machen die Agenten – handeln sie ohne mich?', 'Nein. Agenten bereiten vor und schlagen vor. Versand, Änderungen und Absagen gibt es nur nach Ihrer Bestätigung, mit Stopp-Fenster.'],
   ['Verschickt Talmiro etwas von selbst?', 'Nein. Alles, was nach außen geht, braucht Ihre Bestätigung – und lässt sich im Stopp-Fenster noch zurückholen.'],
+  ['Kann Talmiro selbstständig handeln?', {
+    text: 'Auf Wunsch ja, bei Routine im Haus. Alles mit Wirkung nach außen läuft über Vorschau und Ja, mit Stopp-Fenster. Sie wählen die Stufe selbst, siehe Abschnitt',
+    linkText: 'Sie bestimmen, wie selbstständig Talmiro arbeitet',
+    ziel: '#stufen',
+  }],
   ['Was passiert, wenn etwas schiefgeht?', [
     ['Unklarer Versand', 'Kommt beim Senden keine klare Antwort des Mailservers, bleibt die Nachricht markiert und wird nie automatisch erneut gesendet. Sie sehen sie im Admin und im Morgen-Briefing und entscheiden nach dem Nachsehen.'],
     ['Stopp-Fenster', 'Was nach außen geht, lässt sich bis zum Versand noch zurückholen.'],
@@ -33,7 +38,9 @@ const fragen = [
           ? <ul class="faq-liste">{a.map(([t, x]) => <li><strong>{t}:</strong> {x}</li>)}</ul>
           : typeof a === 'string'
             ? <p>{a}</p>
-            : <p>{a.vor} <span class="marke-geplant">In Vorbereitung</span>. {a.nach}</p>}
+            : 'ziel' in a
+              ? <p>{a.text} „<a href={a.ziel}>{a.linkText}</a>“.</p>
+              : <p>{a.vor} <span class="marke-geplant">In Vorbereitung</span>. {a.nach}</p>}
       </details>
     ))}
   </div>

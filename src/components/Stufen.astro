@@ -1,0 +1,21 @@
+---
+const stufen = [
+  ['Stufe 1: Sie bestätigen alles', 'Jede Änderung zeigt Talmiro zuerst als Vorschau. Erst Ihr Ja führt sie aus.'],
+  ['Stufe 2: Routine läuft von selbst', 'Interne Änderungen, die sich zurücknehmen lassen, führt Talmiro sofort aus: einen Auftrag anlegen, ein Feld ändern, passende Kandidaten suchen und zuordnen. Talmiro sagt, was es getan hat, und wie Sie es rückgängig machen. Alles mit Wirkung nach außen bleibt bei Vorschau und Ja.'],
+  ['Stufe 3: Ein Ja für den ganzen Ablauf', 'Ein Ja deckt die Folgen, die Talmiro vorher nennt, etwa die Standardabsage an einen Kandidaten oder einen Rechnungsentwurf. Jeder Versand geht mit Stopp-Fenster, und Sie bekommen eine Kontrollmail.'],
+];
+---
+<section id="stufen" class="stufen" aria-labelledby="stufen-titel">
+  <div class="wrap">
+    <div class="kopfzeile kopfzeile-breit" data-reveal>
+      <h2 id="stufen-titel" class="titel-verlauf">Sie bestimmen, wie selbstständig Talmiro arbeitet</h2>
+      <p class="einleitung">Manche möchten jeden Schritt bestätigen, andere Routine abgeben. Talmiro kennt drei Stufen. Sie wählen selbst, welche gilt, in der Oberfläche unter „Autonomie“, jederzeit und ohne Neustart.</p>
+    </div>
+    <ul class="raster-stufen">
+      {stufen.map(([t, x]) => (
+        <li class="agent" data-reveal><h3>{t}</h3><p>{x}</p></li>
+      ))}
+    </ul>
+    <p class="kasten stufen-immer" data-reveal>In jeder Stufe bleiben Vorschau und Ja Pflicht für: Verträge und Rechnungen senden, E-Mails mit eigenem Text, Serien-Mails, Löschen und das Überschreiben von Namen, E-Mail-Adressen und Unterzeichnern.</p>
+  </div>
+</section>
