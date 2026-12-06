@@ -2,6 +2,60 @@
 
 > Sitzungsprotokoll des Planungs-Chats. Neue Einträge oben, alte nie überschreiben.
 
+## 2026-12-06 (So) – Sitzung: Import-Text und Stufen-Videos
+
+### Erledigt
+- Import-Text: FAQ „Kann ich meine bestehenden Kontakte übernehmen?“ nennt Kandidaten, Firmen und Ansprechpartner zusammen (CSV/Excel, Spaltenzuordnung, Probelauf, Dublettenprüfung, rückgängig); LinkedIn-Satz („folgt“) bleibt, Kennzeichen „In Vorbereitung“ entfällt. `Funktionen.astro`: Zeile „Bestand übernehmen“ unter „Kandidaten und Lebensläufe“. `PLATZHALTER.md`/`CLAUDE.md`: nichts zu ändern.
+- Stufen-Videos (`Stufen.astro`, `global.css`): Knopf „Demo-Video ansehen (2 min 45 s / 2 min 14 s)“ nur bei Stufe 1 und 3; öffnet ein `<dialog>` im Handy-Rahmen (Seitenverhältnis wie Hero, oben abgeschnitten), Start mit Ton, Datei erst beim ersten Öffnen geladen, Schließen per X/Esc/Klick daneben pausiert, immer nur ein Video gleichzeitig (auch Hero-Vollfassung). Gebündeltes Skript, keine Inline-Skripte/-Styles.
+- Dateien in `public/media/`: `stufe-1-voll.mp4` 27,1 → 3,7 MB, `stufe-3-voll.mp4` 23,4 → 3,0 MB (H.264 CRF 28, AAC 64k, faststart), Poster `stufe-1/3-poster.webp` (je ca. 14 KB).
+- Hero: viertes Video „Ein Ja“ (Stufe 3) an erster Stelle; neu `stufe-3-vorschau.mp4/.webm` (je ca. 320 KB, 20 s stumm ab Sekunde 25, von Hand mit ffmpeg, nicht über `npm run video`); `.hero-video` mit `object-position: center bottom`. Hero wird auf Desktop nur ca. 17 px höher.
+- Geprüft im Browser (gegen `dist`): Start mit Ton, Pause beim Schließen, Hero-Pause, 360 px ohne waagerechtes Scrollen, Konsole ohne Fehler; Build und `php -l` ok.
+
+### Entscheidungen
+- Video öffnet im eigenen Fenster (`<dialog>`) statt inline, auf Wunsch von Niko; damit gilt Esc = Schließen, Knopf mit `aria-haspopup="dialog"`.
+- Stufen-Videos und Hero-Video „Ein Ja“ nutzen dieselbe Vollfassung und dasselbe Poster; nur die Vorschau ist eigen. Titel „Ein Ja“ ist ein Vorschlag.
+
+### Offen
+- Nicht committet, nicht gepusht: `Faq.astro`, `Funktionen.astro`, `Hero.astro`, `Stufen.astro`, `global.css` und sechs neue Dateien in `public/media/` (`stufe-1-voll.mp4`, `stufe-1-poster.webp`, `stufe-3-voll.mp4`, `stufe-3-poster.webp`, `stufe-3-vorschau.mp4`, `stufe-3-vorschau.webm`).
+- Lighthouse (mobil/Desktop) und axe nicht gelaufen (nicht installiert, axe per CDN abgelehnt); CSP nicht gegen den echten Server getestet; Hell/Dunkel des Dialogs nicht geprüft.
+- Niko: `dist/` hochladen inklusive der sechs neuen Dateien in `/media`; danach Lighthouse/axe auf der Live-Seite.
+- Testserver auf Port 4399 (Python, `dist`) läuft noch.
+- Offene Frage: Hero ohne eigene Vorschau (nur Poster, Vollfassung auf Klick)? Bisher nicht gewünscht, Skriptumbau nötig.
+
+## 2026-12-06 (So) – Sitzung (Chat)
+
+### Erledigt
+- Stand geprüft: Repo (`main` = `origin/main`, letzter Commit `59f7a36` vom 03.12.) und Live-Seite talmiro.de im Browser; Live enthält den Stand vom 03.12. (drei Hero-Videos mit „Stufe 1“, Autonomiestufen, Agenten, Einblicke, Pilot, FAQ). `/media/auftrag-voll.mp4` ist nur der Download-Link, kein Fehler.
+- `stand.md` um den Nachtrag 22.11.–03.12. ergänzt (siehe Eintrag darunter).
+- Auftrag für Claude Code geschrieben; Umsetzung dort (siehe Eintrag darüber), uncommittet.
+
+### Entscheidungen
+- Import Firmen und Ansprechpartner läuft wie bei Kandidaten: CSV/Excel, Spaltenzuordnung, Probelauf, Dublettenprüfung, rückgängig machbar, Übernahme bei der Einrichtung. LinkedIn-Import folgt weiterhin.
+- Stufen-Videos: Knopf nur bei Stufe 1 und 3, Start sofort mit Ton, Vollfassung erst beim Öffnen; geplant war ein eingeblendeter Bereich, umgesetzt wurde ein Dialogfenster (Entscheidung im Eintrag darüber).
+
+### Offen
+- Umsetzung aus Claude Code prüfen (Hell/Dunkel, Lighthouse, axe), dann committen, pushen, `dist/` hochladen (nur auf ausdrücklichen Auftrag).
+- Uncommittet: `jobs_ausgabe/jobs/index.html`, `jobs/en/index.html`, `sitemap-jobs.xml` (kleine Änderungen, vermutlich CRM-Ausgabe).
+- FAQ „Nachfassen beim Kunden (Stufe 3)“ gegen Stufenbeschreibung prüfen (Antworten live nicht aufgeklappt geprüft); Mobilansicht live nicht geprüft.
+- Weiter von 20.11.: rechtliche Prüfung Impressum/Datenschutz, Untertitel, SVG-Logo, B-184, B-171.
+
+## 2026-12-06 (So) – Nachtrag 22.11.–03.12. (aus dem Git-Verlauf)
+
+### Erledigt
+- 22.11.: Abschnitt „Agenten, die mitdenken“ (`e940670`); FAQ „Wo liegen meine Daten?“ wieder eingeblendet, Serverstandort/Datenfrage in PLATZHALTER.md erledigt (`1b9c512`); neues Logo (Bildmarke, Wasserzeichen, Favicons, OG-Bild) (`72aed04`); Stellenbörse mit Liste, Suche, Chips, Vorschau und Detailseite (`596caad`).
+- 24.11.: Warmes Design (`93262a8`); README-Updates.
+- 30.11.: Neues Hero-Video mit Erklärtext, FAQ zu Störungen und Import, zwei Kontroll-Karten, Instagram-Links, Datenschutz Abschnitt 5 (`c3351b2`, `d6f291f`).
+- 01.–02.12.: Hero mit drei Videos zur Auswahl im Handy, Video-Knöpfe überarbeitet; Abgleich bei Neuzugang und Tageshinweis unter „Schon heute“, Funktionsliste ergänzt, Agenten-Raster zweispaltig (`95f59da`, `a0df975`, `50c3318`, `fe1f5f6`).
+- 03.12.: Abschnitt Autonomiestufen, Texte zu Kontrolle und FAQ ans CRM-Verhalten angeglichen, Stufe 3 positiver formuliert, Demo-Videos als Stufe 1 gekennzeichnet (`0a6d9bd`, `9089280`, `63b1f29`, `59f7a36`). Alles gepusht.
+
+### Entscheidungen
+- Keine neuen belegt (Nachtrag nur aus Commit-Nachrichten).
+
+### Offen
+- Uncommittet: `jobs_ausgabe/jobs/index.html`, `jobs/en/index.html`, `sitemap-jobs.xml` (kleine Änderungen, vermutlich CRM-Ausgabe).
+- Live-Abgleich 06.12. (Browser): talmiro.de enthält den Stand vom 03.12. (drei Videos mit „Stufe 1“, Autonomiestufen, Agenten, Einblicke, Pilot/FAQ). `/media/auftrag-voll.mp4` ist nur der Download-Link, kein Fehler. FAQ „Nachfassen (Stufe 3)“ nicht geprüft (Antworten eingeklappt).
+- Offene Punkte vom 20.11. prüfen (Rechtsprüfung Impressum/Datenschutz, Untertitel, SVG-Logo, B-184, B-171).
+
 ## 2026-11-20 (Fr) – Sitzung 3
 
 ### Erledigt

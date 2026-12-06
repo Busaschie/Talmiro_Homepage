@@ -1,4 +1,11 @@
 ---
+// Demo-Videos nur bei Stufe 1 und 3 (Index in `stufen`). Dateien in public/media/: stufe-N-voll.mp4, stufe-N-poster.webp.
+// Dauer in Sekunden (aus der Datei ermittelt: 165,3 s bzw. 134,5 s). Kein Untertitel, solange kein Text vorliegt.
+const videos: Record<number, { id: string; datei: string; poster: string; sek: number }> = {
+  0: { id: 'stufe-1', datei: '/media/stufe-1-voll.mp4', poster: '/media/stufe-1-poster.webp', sek: 165 },
+  2: { id: 'stufe-3', datei: '/media/stufe-3-voll.mp4', poster: '/media/stufe-3-poster.webp', sek: 134 },
+};
+const dauer = (sek: number) => `${Math.floor(sek / 60)} min ${sek % 60} s`;
 const stufen = [
   ['Stufe 1: Vorschau und Ja', 'Aufträge und Firmen anlegen, vorhandene Angaben in Profil, Firma und Auftrag überschreiben, Löschen: Das zeigt Talmiro zuerst als Vorschau, ebenso E-Mails und Verträge, die Sie versenden. Kleines wie Notizen und Wiedervorlagen erledigt es direkt.'],
   ['Stufe 2: Routine läuft von selbst', 'Talmiro legt Aufträge an, ändert die meisten Angaben, sucht passende Kandidaten und ordnet klare Treffer zu, und sagt, was es getan hat. Bei Warnungen, bei Angaben wie Name oder E-Mail-Adresse, beim Löschen und beim Versenden bleibt es bei Vorschau und Ja.'],
@@ -12,10 +19,65 @@ const stufen = [
       <p class="einleitung">Manche möchten jeden Schritt bestätigen, andere Routine abgeben. Talmiro kennt drei Stufen. Sie wählen selbst, welche gilt, in der Oberfläche unter „Autonomie“, jederzeit und ohne Neustart.</p>
     </div>
     <ul class="raster-stufen">
-      {stufen.map(([t, x]) => (
-        <li class="agent" data-reveal><h3>{t}</h3><p>{x}</p></li>
+      {stufen.map(([t, x], i) => (
+        <li class="agent" data-reveal>
+          <h3>{t}</h3>
+          <p>{x}</p>
+          {videos[i] && (
+            // Ohne JavaScript ausgeblendet (hidden): das Script blendet den Knopf ein.
+            <button type="button" class="stufen-video-knopf" hidden aria-haspopup="dialog" data-bereich={`${videos[i].id}-bereich`}>
+              <span class="stufen-video-text">Demo-Video ansehen ({dauer(videos[i].sek)})</span>
+            </button>
+          )}
+          {videos[i] && (
+            <dialog class="stufen-dialog" id={`${videos[i].id}-bereich`} aria-label={`Demo-Video: ${t}`}>
+              <button type="button" class="dialog-zu" aria-label="Schließen">
+                <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+              </button>
+              <div class="telefon">
+                <div class="telefon-schirm mit-video">
+                  <video class="stufen-video" controls playsinline preload="none" poster={videos[i].poster} data-quelle={videos[i].datei} aria-label={`Demo-Video: ${t}`}></video>
+                </div>
+              </div>
+            </dialog>
+          )}
+        </li>
       ))}
     </ul>
     <p class="kasten stufen-immer" data-reveal>In jeder Stufe bleiben Vorschau und Ja Pflicht für: Verträge und Rechnungen senden, E-Mails mit eigenem Text, Serien-Mails, Löschen und das Überschreiben von Namen, E-Mail-Adressen und Unterzeichnern.</p>
   </div>
 </section>
+
+<script>
+  // Demo-Videos bei den Stufen. Klick auf den Knopf öffnet das Video in einem <dialog> im Handy-Rahmen und startet es mit Ton
+  // (der Klick ist die Nutzerinteraktion). Die Datei wird erst beim ersten Öffnen geladen. Schließen (Knopf, Esc, Klick daneben): pausiert, Fokus zurück.
+  const eintraege = [...document.querySelectorAll<HTMLButtonElement>('.stufen-video-knopf')].flatMap((knopf) => {
+    const dialog = document.getElementById(knopf.dataset.bereich ?? '');
+    const video = dialog?.querySelector<HTMLVideoElement>('video');
+    return dialog instanceof HTMLDialogElement && video && typeof dialog.showModal === 'function' ? [{ knopf, dialog, video }] : [];
+  });
+
+  eintraege.forEach(({ knopf, dialog, video }) => {
+    knopf.hidden = false; // ohne JavaScript bleibt der Knopf verborgen
+    knopf.addEventListener('click', () => {
+      if (!video.getAttribute('src')) video.src = video.dataset.quelle!;
+      dialog.showModal();
+      void video.play().catch(() => { /* verweigert: Bedienelemente bleiben */ });
+    });
+    dialog.querySelector('.dialog-zu')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { video.pause(); knopf.focus(); });
+  });
+
+  // Es läuft immer nur ein Video: Startet ein Stufen-Video, pausieren alle anderen (auch Hero).
+  // Startet ein anderes Video mit Ton (Hero-Vollfassung), pausieren die Stufen-Videos. Die stumme Hero-Vorschau stört nicht.
+  document.addEventListener('play', (ev) => {
+    const quelle = ev.target;
+    if (!(quelle instanceof HTMLVideoElement)) return;
+    const stufe = eintraege.some((e) => e.video === quelle);
+    document.querySelectorAll<HTMLVideoElement>('video').forEach((v) => {
+      if (v === quelle || v.paused) return;
+      if (stufe || (eintraege.some((e) => e.video === v) && !quelle.muted)) v.pause();
+    });
+  }, true);
+</script>
