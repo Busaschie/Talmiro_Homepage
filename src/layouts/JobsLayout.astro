@@ -4,12 +4,10 @@
 //    {{JOB_LIST}} / {{JOB_COUNT}}; das CRM ersetzt sie als Rohtext. Titel, Beschreibung, canonical, hreflang und robots kommen von dort/aus der Vorlage.
 //  - seite: normale Seite (vergeben.html) mit eigenem Titel; wird mit der Website hochgeladen.
 // scripts/make-vorlagen.mjs macht nach dem Build aus allen Adressen absolute und bündelt CSS/JS unter festen Namen (/css/jobs.css, /js/jobs-site.js).
-import '@fontsource/plus-jakarta-sans/latin-600.css';
-import '@fontsource/plus-jakarta-sans/latin-700.css';
-import '@fontsource/plus-jakarta-sans/latin-800.css';
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-500.css';
-import '@fontsource/inter/latin-600.css';
+import '@fontsource/josefin-sans/latin-400.css';
+import '@fontsource/josefin-sans/latin-500.css';
+import '@fontsource/josefin-sans/latin-600.css';
+import '@fontsource/josefin-sans/latin-700.css';
 import '../styles/global.css';
 import '../styles/jobs.css';
 import Header from '../components/Header.astro';
@@ -38,8 +36,8 @@ const skip = lang === 'en' ? 'Skip to content' : 'Zum Inhalt springen';
       </>
     )}
     <meta name="robots" content={STELLEN_DEMO ? 'noindex, nofollow' : vorlage ? 'index, follow' : 'noindex, follow'} />
-    <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17140F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5F8FA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1622" media="(prefers-color-scheme: dark)" />
     <script is:inline src="/js/reveal-init.js"></script>
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />

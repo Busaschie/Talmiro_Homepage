@@ -18,32 +18,36 @@ const VIDEOS = [
   {
     id: 'stufe3',
     titel: 'Ein Ja',
+    kurz: 'Ein Ja',
     satz: 'Auftrag anlegen, Kandidat zuordnen und Vertrag senden, mit einem Ja.',
-    dauer: '2min 14sek (Stufe 3)',
+    dauer: '2 min 14 s · Stufe 3',
     untertitel: undefined,
     ...medien('stufe-3'),
   },
   {
     id: 'auftrag',
     titel: 'Auftrag',
+    kurz: 'Auftrag',
     satz: 'Eine Person dem Auftrag zuordnen und ihr Profil versenden.',
-    dauer: '3min 44sek (Stufe 1)',
+    dauer: '3 min 44 s · Stufe 1',
     untertitel: undefined,
     ...medien('auftrag'),
   },
   {
     id: 'absage',
     titel: 'Absage',
+    kurz: 'Absage',
     satz: 'Eine Absage vorbereiten und erst nach der Freigabe senden.',
-    dauer: '2min 55sek (Stufe 1)',
+    dauer: '2 min 55 s · Stufe 1',
     untertitel: undefined,
     ...medien('absage'),
   },
   {
     id: 'firma',
     titel: 'Firma & Vertrag',
+    kurz: 'Vertrag',
     satz: 'Neue Firma, Auftrag und Vertrag vorbereiten.',
-    dauer: '7min 35sek (Stufe 1)',
+    dauer: '7 min 35 s · Stufe 1',
     untertitel: UNTERTITEL ? UNTERTITEL_DATEI : undefined,
     ...medien('hero'),
   },
@@ -52,37 +56,17 @@ const START = VIDEOS[0];
 ---
 <section id="top" class="hero" aria-labelledby="hero-titel">
   <div class="wrap">
-    <div class="hero-text" data-reveal>
+    <div class="hero-text">
       <p class="eyebrow">Für selbstständige Headhunter und kleine Personalberatungen</p>
-      <h1 id="hero-titel" class="titel-verlauf">Recruiting per Zuruf.</h1>
+      <h1 id="hero-titel">Recruiting per Zuruf.</h1>
       <p class="lead">Talmiro ist Ihr KI-Assistent für Kandidaten, Mandate, Verträge und Rechnungen. Sie sprechen – Talmiro bereitet vor. Nichts geht nach außen ohne Ihr Ja.</p>
       <div class="hero-knoepfe">
         <a href="#pilot" class="knopf knopf-gross">Pilotplatz anfragen</a>
         <a href="#ablauf" class="knopf knopf-gross knopf-rand">So funktioniert es</a>
       </div>
       <p class="hero-hinweis">Pilotphase · begrenzte Plätze · persönliche Einrichtung</p>
-      <!-- Ohne JavaScript ausgeblendet: dann gibt es nur das erste Video mit eigenen Steuerelementen. -->
-      <div class="video-wahl" role="group" aria-label="Demo-Video auswählen" hidden>
-        {VIDEOS.map((v, i) => (
-          <div class="video-wahl-zeile">
-          <button
-            type="button"
-            aria-pressed={i === 0 ? 'true' : 'false'}
-            data-video={v.id}
-            data-titel={v.titel}
-            data-vorschau={v.vorschau}
-            data-voll={v.voll}
-            data-poster={v.poster}
-            data-untertitel={v.untertitel}
-          >
-            <span class="video-wahl-titel">{v.titel}</span>
-          </button>
-          <span class="video-wahl-satz"><em>Demo-Video rechts: </em>{v.satz}<span class="video-wahl-dauer">{v.dauer}</span></span>
-          </div>
-        ))}
-      </div>
     </div>
-    <div class="hero-bild" data-reveal>
+    <div class="hero-bild">
       <div class="telefon">
         <div class="telefon-schirm mit-video" data-video-schirm>
           <!-- Ohne JavaScript: Vollfassung mit eigenen Steuerelementen und Poster, nichts wird vorab geladen (preload="none").
@@ -113,12 +97,34 @@ const START = VIDEOS[0];
           </div>
         </div>
       </div>
+      <!-- Ohne JavaScript ausgeblendet: dann gibt es nur das erste Video mit eigenen Steuerelementen. -->
+      <div class="video-wahl" role="group" aria-label="Demo-Video auswählen" hidden>
+        <div class="video-reiter">
+          {VIDEOS.map((v, i) => (
+            <button
+              type="button"
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-video={v.id}
+              data-titel={v.titel}
+              data-vorschau={v.vorschau}
+              data-voll={v.voll}
+              data-poster={v.poster}
+              data-untertitel={v.untertitel}
+            >{v.kurz}</button>
+          ))}
+        </div>
+        <div class="video-saetze">
+          {VIDEOS.map((v, i) => (
+            <p class:list={['video-satz', { aktiv: i === 0 }]}>{v.satz}<span class="video-dauer">{v.dauer}</span></p>
+          ))}
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <script>
-  // Hero-Video. Auswahl aus mehreren Videos (Knöpfe in .video-wahl), je zwei Fassungen: stumme Vorschau (Schleife, spielt nur bei Sichtbarkeit, nicht bei reduzierter Bewegung)
+  // Hero-Video. Auswahl aus mehreren Videos (Wörter unter dem Handy, .video-wahl), je zwei Fassungen: stumme Vorschau (Schleife, spielt nur bei Sichtbarkeit, nicht bei reduzierter Bewegung)
   // und Vollfassung mit Ton (erst bei Klick geladen, native Steuerelemente, endet zurück in der Vorschau).
   const schirm = document.querySelector<HTMLElement>('[data-video-schirm]');
   const video = schirm?.querySelector<HTMLVideoElement>('video');
@@ -127,6 +133,7 @@ const START = VIDEOS[0];
   const pauseKnopf = schirm?.querySelector<HTMLButtonElement>('.video-knopf');
   const wahl = document.querySelector<HTMLElement>('.video-wahl');
   const wahlKnoepfe = [...(wahl?.querySelectorAll<HTMLButtonElement>('button') ?? [])];
+  const saetze = [...(wahl?.querySelectorAll<HTMLElement>('.video-satz') ?? [])];
   if (schirm && video && leiste && tonKnopf && pauseKnopf && wahl && wahlKnoepfe.length) {
     let gewaehlt = wahlKnoepfe[0];
     const reduziert = matchMedia('(prefers-reduced-motion: reduce)');
@@ -189,6 +196,7 @@ const START = VIDEOS[0];
     const waehle = (knopf: HTMLButtonElement) => {
       gewaehlt = knopf;
       wahlKnoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k === knopf)));
+      saetze.forEach((s, i) => s.classList.toggle('aktiv', wahlKnoepfe[i] === knopf));
       video.poster = knopf.dataset.poster!;
       video.setAttribute('aria-label', `Demo-Video: ${knopf.dataset.titel}`);
       video.querySelector('track')?.remove();
@@ -201,7 +209,7 @@ const START = VIDEOS[0];
         video.append(spur);
       }
     };
-    // Am Handy liegt das Video unter den Knöpfen: hinscrollen, wenn weniger als die Hälfte zu sehen ist.
+    // Die Auswahl liegt unter dem Video: hinscrollen, wenn weniger als die Hälfte zu sehen ist.
     const insBild = () => {
       const r = schirm.getBoundingClientRect();
       if (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < r.height / 2) schirm.scrollIntoView({ block: 'start' });

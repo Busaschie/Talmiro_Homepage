@@ -87,15 +87,15 @@ räumt auf. Es bricht ab, wenn schon eine `kontakt.config.php` im Projektordner 
 ## Skripte und CSP
 
 - **Regel: keine Inline-Skripte und keine Inline-Styles** (`style="..."`, `<style>`, `<script>` ohne `src`). Die CSP in `public/.htaccess` erlaubt nur `'self'` für `script-src` und `style-src`; ein Hash ist nicht nötig.
-- Astro bündelt Skripte aus Komponenten zu Dateien (`vite.build.assetsInlineLimit: 0` verhindert das Einbetten kleiner Skripte). Ungebündelte Skripte liegen in `public/`: `js/reveal-init.js` (setzt die Klassen `js` und `js-reveal` im `<head>` ohne defer/async, mit 3-s-Notfall-Fallback) und `form-zeit.js`.
+- Astro bündelt Skripte aus Komponenten zu Dateien (`vite.build.assetsInlineLimit: 0` verhindert das Einbetten kleiner Skripte). Ungebündelte Skripte liegen in `public/`: `js/reveal-init.js` (setzt die Klasse `js` und `data-theme` im `<head>` ohne defer/async, mit 3-s-Notfall-Fallback) und `form-zeit.js`.
 - Ausnahme ohne Wirkung: Die JSON-LD-Blöcke (`<script type="application/ld+json">`) sind Daten, kein ausführbarer Code.
 - Prüfen nach jedem Build: `dist/**/*.html` darf kein `<script>` ohne `src` (außer JSON-LD) und kein `style=` enthalten.
 - Mobiles Menü (bis 1000 px, darüber passt die Navigation in eine Zeile), Scroll-Spy und Kopfzeile: `src/components/Header.astro`. Ohne JavaScript bleibt die Navigation sichtbar.
-- Scroll-Einblendung (`[data-reveal]`) und Rauch (`FluidBackground.astro`) kommen von Littlewebman bzw. sind daran angelehnt (Rauch: Pavel Dobryakov, MIT). Der Rauch ist aus bei reduzierter Bewegung und ohne WebGL2, läuft auf Touch-Geräten und schmalen Fenstern mit geringerer Auflösung und pausiert bei unsichtbarem Tab und nach 6 s Ruhe.
+- Eingeblendet wird nur der Hero beim Laden (reines CSS, `hero-ein` in `global.css`). Der Rauch (`FluidBackground.astro`) kommt von Littlewebman bzw. ist daran angelehnt (Pavel Dobryakov, MIT). Der Rauch ist aus bei reduzierter Bewegung und ohne WebGL2, läuft auf Touch-Geräten und schmalen Fenstern mit geringerer Auflösung und pausiert bei unsichtbarem Tab und nach 6 s Ruhe.
 
 ## Hell-/Dunkel-Modus
 
-- Alle Farben sind semantische CSS-Variablen in `src/styles/global.css` (`--seite`, `--flaeche`, `--karte`, `--text` …). Hell (warm) steht in `:root`, Dunkel überschreibt sie in `:root[data-theme='dark']`.
+- Alle Farben sind semantische CSS-Variablen in `src/styles/global.css` (`--seite`, `--flaeche`, `--karte`, `--text` …). Hell (kühl, Navy und Petrol) steht in `:root`, Dunkel überschreibt sie in `:root[data-theme='dark']`.
   Ohne JavaScript gilt derselbe Dunkel-Block per `@media (prefers-color-scheme: dark)` (`:root:not([data-theme])`). **Beide Dunkel-Blöcke müssen identisch bleiben.**
 - `public/js/reveal-init.js` setzt `data-theme` vor dem ersten Rendern (gespeicherte Wahl in `localStorage` `talmiro-theme`, sonst Systemeinstellung; ohne Wahl folgt die Seite Änderungen der Systemeinstellung). Der Umschalter steht in `Header.astro` (Desktop: vor „Pilotplatz anfragen“, mobil neben dem Menü-Button). Kein Cookie, nur `localStorage`, nichts wird übertragen.
 - Rauch: hell `multiply`, dunkel `screen` (Variable `--rauch-blend`), Paletten und Intensität je Modus in `FluidBackground.astro`.

@@ -103,12 +103,12 @@ const gruppen = [
 <section id="funktionen" class="funktionen" aria-labelledby="funktionen-titel">
   <div class="wrap">
     <div class="kopfzeile kopfzeile-breit">
-      <h2 id="funktionen-titel" class="titel-verlauf">Alle Funktionen im Überblick</h2>
+      <h2 id="funktionen-titel">Alle Funktionen im Überblick</h2>
       <p class="einleitung">Vom ersten Lebenslauf bis zur Rechnung nach der Vermittlung – in einem System, per Sprache oder Klick.</p>
     </div>
     <div class="raster-funk">
       {gruppen.map((g) => (
-        <div class="funk" data-reveal>
+        <div class="funk">
           <div class="funk-kopf">
             <span class="funk-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={g.icon}></svg></span>
             <h3>{g.titel}</h3>

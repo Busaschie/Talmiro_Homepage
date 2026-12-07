@@ -14,19 +14,33 @@ const stufen = [
 ---
 <section id="stufen" class="stufen" aria-labelledby="stufen-titel">
   <div class="wrap">
-    <div class="kopfzeile kopfzeile-breit" data-reveal>
-      <h2 id="stufen-titel" class="titel-verlauf">Sie bestimmen, wie selbstständig Talmiro arbeitet</h2>
-      <p class="einleitung">Manche möchten jeden Schritt bestätigen, andere Routine abgeben. Talmiro kennt drei Stufen. Sie wählen selbst, welche gilt, in der Oberfläche unter „Autonomie“, jederzeit und ohne Neustart.</p>
+    <div class="kopfzeile kopfzeile-breit">
+      <h2 id="stufen-titel">Sie bestimmen, wie selbstständig Talmiro arbeitet</h2>
+      <p class="einleitung">Manche möchten jeden Schritt bestätigen, andere Routine abgeben. Talmiro kennt drei Stufen. Sie wählen selbst, welche gilt, in der Oberfläche unter „Autonomie“, jederzeit.</p>
     </div>
-    <ul class="raster-stufen">
+    <fieldset class="stufenwahl">
+      <legend>Welche Stufe passt zu Ihnen?</legend>
+      {/* Reiner CSS-Umschalter: die Radios stehen vor Leiste und Tafeln, damit `:checked ~` greift. */}
+      {stufen.map((_, i) => (
+        <input type="radio" name="stufenwahl" id={`wahl-${i + 1}`} class="wahl-radio" checked={i === 0} />
+      ))}
+      <div class="wahl-leiste">
+        {stufen.map(([t], i) => (
+          <label for={`wahl-${i + 1}`}>
+            <span class="wahl-nummer">{t.split(': ')[0]}</span>
+            <span class="wahl-name">{t.split(': ')[1]}</span>
+          </label>
+        ))}
+      </div>
+      <div class="wahl-tafeln">
       {stufen.map(([t, x], i) => (
-        <li class="agent" data-reveal>
-          <h3>{t}</h3>
+        <div class="stufe">
+          <h3 class="nur-vorlesen">{t}</h3>
           <p>{x}</p>
           {videos[i] && (
             // Ohne JavaScript ausgeblendet (hidden): das Script blendet den Knopf ein.
             <button type="button" class="stufen-video-knopf" hidden aria-haspopup="dialog" data-bereich={`${videos[i].id}-bereich`}>
-              <span class="stufen-video-text">Demo-Video ansehen ({dauer(videos[i].sek)})</span>
+              <span class="stufen-video-text">Demo-Video ansehen <span class="nobr">({dauer(videos[i].sek)})</span></span>
             </button>
           )}
           {videos[i] && (
@@ -41,10 +55,11 @@ const stufen = [
               </div>
             </dialog>
           )}
-        </li>
+        </div>
       ))}
-    </ul>
-    <p class="kasten stufen-immer" data-reveal>In jeder Stufe bleiben Vorschau und Ja Pflicht für: Verträge und Rechnungen senden, E-Mails mit eigenem Text, Serien-Mails, Löschen und das Überschreiben von Namen, E-Mail-Adressen und Unterzeichnern.</p>
+      </div>
+    </fieldset>
+    <p class="kasten stufen-immer">In jeder Stufe bleiben Vorschau und Ja Pflicht für: Verträge und Rechnungen senden, E-Mails mit eigenem Text, Serien-Mails, Löschen und das Überschreiben von Namen, E-Mail-Adressen und Unterzeichnern.</p>
   </div>
 </section>
 

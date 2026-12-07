@@ -12,7 +12,7 @@ Eigenes Projekt, unabhängig von crm_agenten.
 
 ## Technik
 - Astro, statischer Build (`npm run build` → `dist/`), kein CMS, kein Tracking, keine Cookies.
-- Schriften lokal (Plus Jakarta Sans, Inter), kein Google-Fonts-CDN.
+- Schriften lokal (Josefin Sans), kein Google-Fonts-CDN.
 - Einziges Server-Skript: `public/kontakt.php` (Formular → Mail). Konfiguration in
   `kontakt.config.php`, nie im Repo; Vorlage `kontakt.config.example.php`.
 - Hosting: febas (statische Dateien + PHP). Upload von `dist/` per SFTP, Zugangsdaten nie im Projekt.

@@ -1,10 +1,10 @@
 // Wird im <head> ohne defer/async geladen, damit alles vor dem ersten Rendern gesetzt ist (kein Aufblitzen).
 // js          : JavaScript läuft (mobiles Menü, Design-Umschalter, kompakte Kopfzeile ohne Layoutsprung)
-// js-reveal   : Scroll-Einblendung aktiv
 // data-theme  : 'light' oder 'dark' auf <html>. Gespeicherte Wahl (localStorage 'talmiro-theme'), sonst prefers-color-scheme.
-// Notfall: Lädt das gebündelte Script (Base.astro bzw. Header.astro) nicht, werden js/js-reveal nach 3 s wieder entfernt.
+// Notfall: Lädt das gebündelte Script (Header.astro) nicht, wird js nach 3 s wieder entfernt.
+// Der Dateiname bleibt (veröffentlichte Stellenseiten verweisen darauf), auch wenn es keine Scroll-Einblendung mehr gibt.
 var root = document.documentElement;
-root.classList.add('js', 'js-reveal');
+root.classList.add('js');
 
 var gespeichert = null;
 try { gespeichert = localStorage.getItem('talmiro-theme'); } catch (e) { /* Speicher gesperrt */ }
@@ -24,6 +24,5 @@ if (dunkelMq && !gespeichert) {
 }
 
 setTimeout(function () {
-  if (!window.__reveal) root.classList.remove('js-reveal');
   if (!window.__menue) root.classList.remove('js');
 }, 3000);

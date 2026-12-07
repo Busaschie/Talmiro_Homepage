@@ -8,7 +8,7 @@ const fragen = [
     ['KI nur auf Ihre Frage', 'Wenn Sie mit Claude arbeiten, gibt Talmiro nur das weiter, was Sie gerade abfragen. Die KI läuft über Ihr eigenes Claude-Konto bei Anthropic.'],
     ['Betrieb', 'In der Pilotphase betreuen wir Ihre Instanz persönlich. Vor dem regulären Betrieb ist der Umzug auf einen Server in einem deutschen Rechenzentrum geplant.'],
   ], 'faq-daten'],
-  ['Was kostet Talmiro?', 'Regulär 129 € im Monat für einen Einzelnutzer, einmalige Einrichtung 390 € (Instanz, Datenübernahme, Logo und Farben, Einrichtung in Claude). Pilotkunden zahlen keine Einrichtung, testen 3 Monate kostenlos und zahlen danach 79 € im Monat, für 12 Monate garantiert. Monatlich kündbar. Kein Erfolgshonorar pro Vermittlung. Das Claude-Konto ist nicht enthalten. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'],
+  ['Was kostet Talmiro?', 'Regulär 109 € im Monat für einen Einzelnutzer, einmalige Einrichtung 390 € (Instanz, Datenübernahme, Logo und Farben, Einrichtung in Claude). Pilotkunden zahlen keine Einrichtung, testen 3 Monate kostenlos und zahlen danach 59 € im Monat, für 12 Monate garantiert. Monatlich kündbar. Kein Erfolgshonorar pro Vermittlung. Das Claude-Konto ist nicht enthalten. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.'],
   ['Sieht Talmiro aus wie mein Unternehmen?', 'Ja. Weboberfläche und Verwaltung erhalten Ihr Logo, Ihre Farben und Schriften, im hellen und im dunklen Modus. Die Stellenseiten erscheinen im Design Ihrer Website, auf Deutsch und Englisch. Die Anpassung übernehmen wir bei der Einrichtung.'],
   ['Kann ich meine bestehenden Kontakte übernehmen?', 'Ja. Lebensläufe lesen Sie einfach ein. Kandidaten, Firmen und Ansprechpartner aus Ihrem bisherigen System übernehmen wir bei der Einrichtung per CSV- oder Excel-Export, mit Spaltenzuordnung, Probelauf, Dublettenprüfung und der Möglichkeit, den Import rückgängig zu machen. Ein Import Ihrer LinkedIn-Kontakte folgt.'],
   ['Was machen die Agenten – handeln sie ohne mich?', 'Agenten bereiten vor und schlagen vor. Von selbst gehen nur die Nachrichten raus, die unter „Verschickt Talmiro etwas von selbst?“ genannt sind.'],
@@ -27,9 +27,9 @@ const fragen = [
 ---
 <section id="faq" class="faq" aria-labelledby="faq-titel">
   <div class="wrap wrap-eng">
-    <h2 id="faq-titel" class="titel-verlauf">Häufige Fragen</h2>
+    <h2 id="faq-titel">Häufige Fragen</h2>
     {fragen.map(([f, a, anker]) => (
-      <details data-reveal id={anker}>
+      <details id={anker}>
         <summary>{f}</summary>
         {Array.isArray(a)
           ? <ul class="faq-liste">{a.map(([t, x]) => <li><strong>{t}:</strong> {x}</li>)}</ul>
