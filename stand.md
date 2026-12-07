@@ -2,6 +2,44 @@
 
 > Sitzungsprotokoll des Planungs-Chats. Neue Einträge oben, alte nie überschreiben.
 
+## 2026-12-07 (Mo), zweiter Teil – Sitzung: Anmutung hell, schwarz-weiß
+
+### Erledigt
+- Neue Anmutung (Unterinstanz, danach mehrere Änderungsrunden), committet und gepusht (`71d2e56`, `cdd34f5`): warme Grau-Palette, weiße Karten mit 1-px-Linie und leichtem Schatten, schwarze vollrunde Knöpfe, „So funktioniert es“ und Footer neutral schwarz, Schrittnummern hellgrau, dunkler Modus ohne Blau, grauer Schimmer in Hero und FAQ.
+- Logo und Schriftzug Grau → Schwarz (Logo-Datei selbst umgefärbt), Logo größer (72 × 52 px) bei gleicher Kopfzeilenhöhe; Icons, Navi-Unterstrich und gewählte Stufe schwarz.
+- Hintergründe abwechselnd: Agenten und Pilot wie Kontrolle, FAQ auf Seitengrund. Video-Auswahl im Hero als flache Pille (30 px, Klickfläche 44 px).
+- Favicon neu: nur Kopf mit Headset, schwarz auf Weiß (`?v=3`); `scripts/make-assets.mjs` erzeugt es aus `logo-talmiro.svg`.
+- Stellenvorlagen fürs CRM neu erzeugt (letzte Sicherung `jobs/_vorlagen.bak-2026-12-07-161741`). `CLAUDE.md`: Farben angepasst.
+- talmiro.de war während des Uploads kurz leer, danach mit Stand `71d2e56` wieder erreichbar.
+
+### Entscheidungen
+- Fast schwarz-weiß statt Navy/Petrol; Petrol nur noch als sparsamer Akzent (Links, Fokus, schwach im Rauch).
+- `dist/_astro` ist nach jedem Build sauber; die Größe kommt von den Bildvarianten (PNG ca. 9 MB). Verkleinern auf WebP-Ersatz angeboten, nicht beauftragt.
+
+### Offen
+- Niko: Inhalt von `homepage/dist` erneut hochladen (Favicon, flachere Pille, schwächere Schatten fehlen live noch), danach Stellen im CRM „Erneut hochladen“; prüfen, ob `kontakt.config.php` noch auf dem Server liegt und das Formular sendet.
+- Ordner `homepage/new` (ca. 2,5 GB) kann gelöscht werden (Verwechslungsgefahr mit `dist`).
+- Screenshots unter „Einblicke“ noch cremefarben; Vorschaubild für soziale Netzwerke noch farbig; Stellenseiten wirken eckiger als die Startseite.
+- Nicht geprüft: Lighthouse, axe, dunkler Modus nach den letzten Änderungsrunden, andere Browser.
+- Evtl. läuft noch ein Vorschauserver auf Port 4321 (`npx astro preview stop`).
+- `stand.md` (dieser Eintrag) und `jobs_ausgabe/` sind uncommittet.
+
+## 2026-12-07 (Mo) – Sitzung (Planungs-Chat, Nachmittag)
+
+### Erledigt
+- Design-Ideen im Stil der Claude-App als Canvas „Talmiro Startseite Ideen im Claude-App-Stil“ erstellt (A Hero mit Vorschau-Karte, B Seite als Gespräch, C Stufen als Auswahl-Karte; Schrift Josefin Sans, warmgrauer Grund, schwarze Pillen-Knöpfe, petrolfarbener Schimmer unten). Nur Entwürfe, nichts an der Seite geändert.
+- Auftrag für Claude Code geschrieben (Anmutung hell, schwarz-weiß wie die App, Layout unverändert); umgesetzt in `71d2e56` und `cdd34f5` (siehe Eintrag „zweiter Teil“ darüber).
+
+### Entscheidungen
+- Anordnung von Hero und übrigen Elementen bleibt wie jetzt; geändert wird nur die Anmutung (Farben, Knopfform, Rahmen, Schimmer).
+- Schrift bleibt Josefin Sans (Noto Sans wurde nicht übernommen).
+- Petrol nur noch als sparsamer Akzent (Fokus, Links, Icons, Schimmer); Wortmarke behält den Teal-Verlauf (Vorschlag, nicht bestätigt).
+
+### Offen
+- Umsetzung (`71d2e56`, `cdd34f5`) ansehen (Hell/Dunkel, Mobil, Kontrast); Radien und neutraler Dunkelmodus laut Eintrag darüber prüfen.
+- Upload von `dist/` aus dem Eintrag „Gestaltung überarbeitet“ und weitere Punkte dort.
+- Weiter: rechtliche Prüfung Impressum/Datenschutz, Untertitel, SVG-Logo, B-184, B-171, Lighthouse/axe.
+
 ## 2026-12-07 (Mo) – Sitzung: Gestaltung überarbeitet und ins Original übernommen
 
 ### Erledigt

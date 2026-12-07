@@ -1,16 +1,22 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
-@font-face{font-family:PJS;src:url(og-font-800.woff2);font-weight:800}
-@font-face{font-family:IN;src:url(og-font-inter.woff2);font-weight:500}
-html,body{margin:0;width:1200px;height:630px}
-body{background:linear-gradient(135deg,#ffffff 0%,#f5f8fa 100%);display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box;gap:28px;position:relative;overflow:hidden}
-.bar{position:absolute;left:0;top:0;bottom:0;width:18px;background:linear-gradient(180deg,#14305e,#1aa3a3)}
-.row{display:flex;align-items:center;gap:32px}
-.row img{width:161px;height:140px;border-radius:28px}
-.w{font-family:PJS;font-weight:800;font-size:96px;letter-spacing:8px;background:linear-gradient(90deg,#14305e 0%,#1f5c8a 45%,#1aa3a3 100%);-webkit-background-clip:text;color:transparent}
-.c{font-family:PJS;font-weight:800;font-size:68px;color:#14305e;line-height:1.1}
-.s{font-family:IN;font-weight:500;font-size:30px;color:#3d4a5c}
-</style></head><body><div class="bar"></div>
-<div class="row"><img src="og-mark.webp" alt=""><div class="w">TALMIRO</div></div>
-<div class="c">Recruiting per Zuruf.</div>
-<div class="s">Der KI-Assistent für selbstständige Headhunter</div>
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<!-- Quelle für public/og-image.png (1200x630) und public/og-image-square.png (600x600).
+     Neu rendern (PowerShell im Projektordner; fürs Quadrat 600,600 und og-image-square.png):
+     & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --hide-scrollbars --force-device-scale-factor=1 --allow-file-access-from-files --user-data-dir="$env:TEMP\og-chrome" --window-size=1200,630 --screenshot="$PWD\public\og-image.png" "$PWD\scripts\og.html" -->
+<style>
+@font-face{font-family:JS;src:url(../node_modules/@fontsource/josefin-sans/files/josefin-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:JS;src:url(../node_modules/@fontsource/josefin-sans/files/josefin-sans-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 100%,rgba(20,20,19,.12),rgba(20,20,19,0) 70%) bottom/100% 280px no-repeat,#EFEDE8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:JS}
+img{display:block;height:306px;width:auto}
+.w{font-weight:700;font-size:76px;line-height:1;letter-spacing:.09em;padding-left:.09em;color:#141413;margin-top:34px}
+.s{font-weight:400;font-size:38px;line-height:1;color:#55524C;margin-top:14px}
+@media (max-aspect-ratio:1/1){
+  img{height:320px}
+  .w{font-size:72px;margin-top:34px}
+  .s{display:none}
+}
+</style></head><body>
+<img src="og-mark.svg" alt="">
+<div class="w">TALMIRO</div>
+<div class="s">Recruiting per Zuruf.</div>
 </body></html>
