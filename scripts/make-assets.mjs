@@ -1,13 +1,12 @@
-// Erzeugt Bildmarke (WebP), Favicons aus _entwurf/talmiro-logo.jpg.
+// Erzeugt die Bildmarke (WebP) aus _entwurf/talmiro-logo.jpg und die Favicons aus src/assets/logo-talmiro.svg.
 // Aufruf: npm run assets   (nur nötig, wenn sich das Logo ändert)
 import sharp from 'sharp';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const SRC = '_entwurf/talmiro-logo.jpg';
 
 // Ausschnitt wie im Entwurf: nur die Bildmarke (ohne Schriftzug)
 const mark = { left: 411, top: 130, width: 462, height: 402 };
-const markSquare = { left: 441, top: 130, width: 402, height: 402 };
 
 const roundMask = (w, h, r) =>
   Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" ry="${r}"/></svg>`);
@@ -22,16 +21,24 @@ async function rounded(region, w, h, r) {
 // Kopf: 2x-Auflösung von 46x40 px, Radius 8 px
 await (await rounded(mark, 184, 160, 32)).webp({ quality: 90 }).toFile('src/assets/logo-mark.webp');
 
-// Favicons (quadratischer Ausschnitt, abgerundet)
-const png = async (s) => (await rounded(markSquare, s, s, Math.round(s * 0.18))).png().toBuffer();
+// Favicons: nur der Kopf mit Headset aus dem Vektor-Logo, schwarz auf weißem, abgerundetem Grund.
+const logo = readFileSync('src/assets/logo-talmiro.svg', 'utf8');
+const inhalt = logo
+  .slice(logo.indexOf('>', logo.indexOf('<svg')) + 1, logo.lastIndexOf('</svg>'))
+  .replace(/<metadata[\s\S]*?<\/metadata>/g, '')
+  .replace(/stop-color="#[0-9A-Fa-f]{6}"/g, 'stop-color="#141413"');
+const kopf = { x: 250, y: 280, s: 900 }; // quadratischer Ausschnitt in Logo-Koordinaten
+const rand = 40;
+const feld = kopf.s + 2 * rand;
+const favicon = (px) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${kopf.x - rand} ${kopf.y - rand} ${feld} ${feld}">` +
+  `<rect x="${kopf.x - rand}" y="${kopf.y - rand}" width="${feld}" height="${feld}" rx="${Math.round(feld * 0.18)}" fill="#ffffff"/>` +
+  `<svg x="${kopf.x}" y="${kopf.y}" width="${kopf.s}" height="${kopf.s}" viewBox="${kopf.x} ${kopf.y} ${kopf.s} ${kopf.s}">${inhalt}</svg></svg>`;
+const png = (s) => sharp(Buffer.from(favicon(s))).png().toBuffer();
 const p16 = await png(16), p32 = await png(32), p48 = await png(48), p180 = await png(180);
 writeFileSync('public/favicon-32.png', p32);
 writeFileSync('public/apple-touch-icon.png', p180);
-
-// favicon.svg: Bildmarke als eingebettetes PNG (bis ein echtes Vektor-Logo vorliegt)
-const p64 = await png(64);
-writeFileSync('public/favicon.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,${p64.toString('base64')}"/></svg>\n`);
+writeFileSync('public/favicon.svg', favicon(64) + '\n');
 
 // favicon.ico mit PNG-Einträgen 16/32/48
 const imgs = [[16, p16], [32, p32], [48, p48]];

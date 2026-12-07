@@ -52,7 +52,7 @@
 
   /* Telefon-Mockup */
   --telefon-rahmen: #1D1C1A;
-  --schatten-kachel: 0 8px 24px rgba(20, 20, 19, 0.08);
+  --schatten-kachel: 0 5px 16px rgba(20, 20, 19, 0.055);
   --wz-deckkraft: 0.05; /* Logo-Wasserzeichen im Hero */
 
   /* Abschnitt „So funktioniert es“ und Footer */
@@ -137,7 +137,7 @@
   --knopf-rand-hover-text: #141413;
   --schimmer: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 70%);
   --telefon-rahmen: #3A3935;
-  --schatten-kachel: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --schatten-kachel: 0 5px 16px rgba(0, 0, 0, 0.25);
   --wz-deckkraft: 0.08;
   --ablauf-bg: #1D1C1A;
   --footer-bg: #0F0F0E;
@@ -181,7 +181,7 @@
     --knopf-rand-hover-text: #141413;
     --schimmer: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 70%);
     --telefon-rahmen: #3A3935;
-    --schatten-kachel: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --schatten-kachel: 0 5px 16px rgba(0, 0, 0, 0.25);
     --wz-deckkraft: 0.08;
     --ablauf-bg: #1D1C1A;
     --footer-bg: #0F0F0E;
@@ -350,7 +350,7 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .video-reiter { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
 .video-reiter button { position: relative; isolation: isolate; min-height: 44px; padding: 12px 2px 8px; border: 0; border-radius: 999px; background: none; color: var(--text-2); font: inherit; font-family: var(--font-t); font-size: 17px; font-weight: 600; cursor: pointer; }
 .video-reiter button:hover { color: var(--titel); }
-.video-reiter button::before { content: ''; position: absolute; inset: 0 -10px; z-index: -1; border: 1px solid transparent; border-radius: 999px; }
+.video-reiter button::before { content: ''; position: absolute; inset: 8px -10px 6px; z-index: -1; border: 1px solid transparent; border-radius: 999px; }
 .video-reiter button[aria-pressed='true'] { color: var(--titel); }
 .video-reiter button[aria-pressed='true']::before { background: var(--knopf-video-bg); border-color: var(--titel); }
 @media (forced-colors: active) { .video-reiter button[aria-pressed='true']::before { border-color: Highlight; } }
