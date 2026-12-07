@@ -19,8 +19,9 @@ Eigenes Projekt, unabhängig von crm_agenten.
 
 ## Gestaltung
 - Vorlage: `_entwurf/talmiro_entwurf.dc.html` (Aufbau und Texte verbindlich).
-- Farben: Navy #14305E, Petrol #0F7C7C, Hell #F5F8FA; Schriftzug-Verlauf
-  #14305E → #1F5C8A → #1AA3A3 (Footer #FFFFFF → #A9E3E0 → #4CC7C2).
+- Farben: fast schwarz-weiß. Grund #EFEDE8, Fläche #F8F7F4, Karten weiß, Titel und
+  Knöpfe #141413; Petrol #0B6666 nur als sparsamer Akzent (Links, Fokus).
+  Logo und Schriftzug-Verlauf #8A8780 → #141413 (auf dunklem Grund → #FFFFFF).
 - Barrierefreiheit: Kontrast ≥ 4.5:1, Fokus sichtbar, echte Buttons/Links/Labels,
   Handy ab 360 px ohne waagerechtes Scrollen.
 

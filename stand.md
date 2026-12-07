@@ -2,6 +2,43 @@
 
 > Sitzungsprotokoll des Planungs-Chats. Neue Einträge oben, alte nie überschreiben.
 
+## 2026-12-07 (Mo) – Sitzung: Gestaltung überarbeitet und ins Original übernommen
+
+### Erledigt
+- Stufen-Videos und Import-Text committet und gepusht (`cad5e6f`).
+- Entwurf in `homepage/new` gebaut (per `.gitignore` ausgeschlossen), als Vorschau unter `/neu/` angesehen, dann ins Original übernommen, committet und gepusht (`a216a86`). `dist` war identisch mit der geprüften Vorschau.
+- Schrift Josefin Sans (lokal), Überschriften einfarbig, helle Palette Navy/Petrol, Eckenradien halbiert (Handy-Rahmen, Kreise, Pillen unverändert), Abschnittsüberschriften 1000 px breit.
+- Abschnittsüberschriften fahren beim Scrollen von links ein, der Text darunter 0,25 s später; Hero mit eigener Ladesequenz. Übrige Einblendungen entfernt.
+- Hero: links nur Botschaft und Knöpfe; Video-Auswahl „Ein Ja · Auftrag · Absage · Vertrag“ am Handy (Desktop darüber, mobil darunter), Handygröße nach Fensterhöhe.
+- Stufen als Umschalter (reines CSS, Radios) statt Karten; „ohne Neustart“ gestrichen.
+- Preise 59 € / 109 € in Pilot und FAQ. `CLAUDE.md` Schriftzeile angepasst.
+- Stellenvorlagen fürs CRM neu erzeugt (`npm run vorlagen`), alte in `jobs/_vorlagen.bak-2026-12-07`; Platzhalter und verlinkte Dateien geprüft, keine Stelle testveröffentlicht.
+
+### Entscheidungen
+- Josefin Sans statt Noto Sans; Poiret One probiert und verworfen (ein dünner Schnitt, klein schwer lesbar).
+- Stufen sind drei wählbare Einstellungen, keine Abfolge: Umschalter statt verbundener Skala.
+
+### Offen
+- Niko: Inhalt von `homepage/dist` hochladen (nicht `new/dist-neu`), unter `/stabil/` auf dem Server nichts löschen; danach veröffentlichte Stellen im CRM „Erneut hochladen“; `/neu/` auf dem Server löschen.
+- `jobs.css` wird ein Jahr gecacht: wiederkehrende Besucher der Stellenseiten sehen evtl. noch das alte Aussehen.
+- Ordner `homepage/new` (ca. 2,5 GB) kann gelöscht werden.
+- Autonomie: laut `autonomy.py` wirkt ein Stufenwechsel ohne Neustart, Niko sieht einen Neustart als nötig. Klären, was neu gestartet werden muss.
+- Nicht geprüft: Lighthouse, axe, `prefers-reduced-motion`, andere Browser, mehrere Unterseiten. Bei sehr niedrigen Fenstern (ca. 620 px) wird das Hero-Handy unten angeschnitten. Screenshots unter „Einblicke“ haben noch cremefarbenen Hintergrund.
+- `stand.md` (dieser Eintrag) und `jobs_ausgabe/` sind uncommittet.
+
+## 2026-12-07 (Mo) – Sitzung (Planungs-Chat)
+
+### Erledigt
+- Seite mit dem Skill „Frontend Design“ durchgesehen (Live, hell und dunkel; Hero bis Pilot). Vorschläge: Verlauf-Wörter in Überschriften weg, helle Palette aus der Marke statt Creme/Terrakotta, Einblendungen nur im Hero, Stufen als zusammenhängende Darstellung. Umgesetzt in Claude Code (siehe Eintrag darüber, `a216a86`).
+- Preis-Widerspruch (Pilot 59/109 € vs. FAQ 129/79 €) gefunden; im Commit `a216a86` in Pilot und FAQ auf 59/109 € vereinheitlicht.
+
+### Entscheidungen
+- Schrift: gewünscht war Noto Sans; Claude Code hat Josefin Sans gewählt (siehe Eintrag darüber). Falls Noto Sans doch gewollt ist, offen.
+
+### Offen
+- Hell-Modus: Mobil, Einblicke, Kontrolle, FAQ, Footer im Chat nicht angesehen; Nachfassen (Stufe 3) in der FAQ gegen die Stufenbeschreibung prüfen.
+- Weiteres siehe Eintrag darüber.
+
 ## 2026-12-06 (So) – Sitzung: Import-Text und Stufen-Videos
 
 ### Erledigt

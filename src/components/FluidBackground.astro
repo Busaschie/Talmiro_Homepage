@@ -27,25 +27,26 @@ const STRENGTH = { normal: { factor: 1 }, subtle: { factor: 0.45 } }[strength];
     CURL: 12, // Verwirbelung
     SPLAT_RADIUS: 0.32, // Größe der Farbwolke
     SPLAT_FORCE: 4000, // Stärke des „Rührens“
-    INTENSITY: 0.10, // Helligkeit der Farbe (dezent: 0.03–0.08, kräftig: 0.15+)
+    INTENSITY: 0.08, // Helligkeit der Farbe (dezent: 0.03–0.08, kräftig: 0.15+)
     IDLE_STOP_MS: 6000, // Rechnen pausieren, wenn Maus/Finger so lange ruhen
   };
-  // Heller Modus (multiply), RGB 0–1: Petrol #0F7C7C, Türkis #1AA3A3, Stahlblau #4A7FB5, Blau #1F5C8A
+  // Neutrale, warme Grautöne mit einem schwachen Petrol. RGB 0–1.
+  // Der Display-Shader setzt die Deckung höher als den hellsten Kanal (siehe dort), sonst wäre Grau unsichtbar.
   const PALETTE_HELL: [number, number, number][] = [
-    [0.059, 0.486, 0.486], // Petrol #0F7C7C
-    [0.102, 0.639, 0.639], // Türkis #1AA3A3
-    [0.29, 0.498, 0.71], // Stahlblau #4A7FB5
-    [0.122, 0.361, 0.541], // Blau #1F5C8A
+    [0.46, 0.45, 0.43], // warmes Grau
+    [0.38, 0.375, 0.36], // dunkleres Grau
+    [0.52, 0.51, 0.49], // helleres Grau
+    [0.24, 0.45, 0.44], // schwaches Petrol
   ];
-  // Dunkler Modus (screen): hellere Töne. Türkis #4CC7C2, Petrol hell #1AA3A3, Mint #A9E3E0, Eisblau #7FB2D6
+  // Dunkler Modus (screen)
   const PALETTE_DUNKEL: [number, number, number][] = [
-    [0.298, 0.78, 0.761], // Türkis #4CC7C2
-    [0.102, 0.639, 0.639], // Petrol hell #1AA3A3
-    [0.663, 0.89, 0.878], // Mint #A9E3E0
-    [0.498, 0.698, 0.839], // Eisblau #7FB2D6
+    [0.62, 0.61, 0.58],
+    [0.48, 0.47, 0.45],
+    [0.72, 0.71, 0.68],
+    [0.36, 0.62, 0.6], // schwaches Petrol
   ];
   // Intensität im dunklen Modus (screen hellt auf, deshalb getrennt einstellbar)
-  const INTENSITY_DUNKEL = 0.1;
+  const INTENSITY_DUNKEL = 0.08;
   const palette = () => (document.documentElement.dataset.theme === 'dark' ? PALETTE_DUNKEL : PALETTE_HELL);
 
   function start() {
@@ -124,7 +125,7 @@ const STRENGTH = { normal: { factor: 1 }, subtle: { factor: 0.45 } }[strength];
         void main() { o = value * texture(uTexture, vUv); }`,
       display: `uniform sampler2D uTexture;
         void main() { vec3 c = min(texture(uTexture, vUv).rgb, vec3(1.0));
-          o = vec4(c, max(c.r, max(c.g, c.b))); }`,
+          o = vec4(c, min(1.0, 1.6 * max(c.r, max(c.g, c.b)))); }`,
     };
 
     const shader = (type: number, src: string) => {
