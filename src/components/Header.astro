@@ -9,9 +9,9 @@ interface Props { lang?: 'de' | 'en'; stellen?: boolean }
 const { lang = 'de', stellen = false } = Astro.props;
 const T = lang === 'en'
   ? { start: 'Talmiro – home page', dunkel: 'Switch to dark mode', hell: 'Switch to light mode', menueAuf: 'Open menu', menueZu: 'Close menu', nav: 'Main navigation',
-      funktionen: 'Features', ablauf: 'How it works', einblicke: 'Insights', kontrolle: 'Control', faq: 'FAQ', stellen: 'Jobs', cta: 'Request a pilot spot' }
+      funktionen: 'Features', ablauf: 'How it works', agenten: 'Agents', einblicke: 'Insights', kontrolle: 'Control', faq: 'FAQ', stellen: 'Jobs', cta: 'Request a pilot spot' }
   : { start: 'Talmiro – zur Startseite', dunkel: 'Dunkles Design einschalten', hell: 'Helles Design einschalten', menueAuf: 'Menü öffnen', menueZu: 'Menü schließen', nav: 'Hauptnavigation',
-      funktionen: 'Funktionen', ablauf: 'So funktioniert es', einblicke: 'Einblicke', kontrolle: 'Kontrolle', faq: 'FAQ', stellen: 'Stellen', cta: 'Pilotplatz anfragen' };
+      funktionen: 'Funktionen', ablauf: 'So funktioniert es', agenten: 'Agenten', einblicke: 'Einblicke', kontrolle: 'Kontrolle', faq: 'FAQ', stellen: 'Stellen', cta: 'Pilotplatz anfragen' };
 const zeigeStellen = STELLEN_IN_NAVIGATION || stellen;
 const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
 // Bildmarke (226x208) wird auf 48x44 px angezeigt.
@@ -48,8 +48,9 @@ const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
       </button>
     </div>
     <nav aria-label={T.nav} class="nav" id="hauptnavigation">
-      <a href="/#funktionen">{T.funktionen}</a>
       <a href="/#ablauf">{T.ablauf}</a>
+      <a href="/#funktionen">{T.funktionen}</a>
+      <a href="/#agenten">{T.agenten}</a>
       <a href="/#einblicke">{T.einblicke}</a>
       <a href="/#kontrolle">{T.kontrolle}</a>
       <a href="/#faq">{T.faq}</a>

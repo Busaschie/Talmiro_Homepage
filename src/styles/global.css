@@ -21,7 +21,7 @@
   --feld-rand: #857C72; /* >= 3:1 auf seite, flaeche und karte */
   --mint: #E3E0D9; /* Icon-Kacheln, Tags (warmes Grau, Name historisch) */
   --icon: #141413;
-  --link: #0B6666; /* Petrol dunkel, >= 4.5:1 auf allen Flächen */
+  --link: #5E3F17; /* Braun, >= 4.5:1 auf allen Flächen */
   --link-hover: var(--schwarz);
 
   /* Kopfzeile, Schatten */
@@ -63,7 +63,7 @@
   --sektion-nr: #C9C6BF;
   --footer-bg: #0F0F0E;
   --footer-text: #EDEAE4;
-  --footer-link: #6FD3CE;
+  --footer-link: #D9B27C;
   --footer-hover: #ffffff;
 
   /* Fokus */
@@ -120,7 +120,7 @@
   --feld-rand: #857F75;
   --mint: #34332F;
   --icon: #F3F1EC;
-  --link: #4cc7c2;
+  --link: #D9B27C;
   --link-hover: #F3F1EC;
   --kopf-bg: rgba(20, 20, 19, 0.78);
   --kopf-bg-panel: rgba(20, 20, 19, 0.97);
@@ -163,7 +163,7 @@
     --feld-rand: #857F75;
     --mint: #34332F;
     --icon: #F3F1EC;
-    --link: #4cc7c2;
+    --link: #D9B27C;
     --link-hover: #F3F1EC;
     --kopf-bg: rgba(20, 20, 19, 0.78);
     --kopf-bg-panel: rgba(20, 20, 19, 0.97);
@@ -599,3 +599,6 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* Leichter Schatten an allen Kacheln */
 .karte-hell, .funk, .regel, .agent, .faq details, .formular, .wahl-leiste label { box-shadow: var(--schatten-kachel); }
+
+/* Knapp über dem Menü-Umbruch: engere Abstände, damit die Kopfzeile einzeilig bleibt */
+@media (min-width: 1001px) and (max-width: 1060px) { .nav { column-gap: 16px; } }
