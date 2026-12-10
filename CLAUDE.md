@@ -21,7 +21,8 @@ Eigenes Projekt, unabhängig von crm_agenten.
 - Vorlage: `_entwurf/talmiro_entwurf.dc.html` (Aufbau und Texte verbindlich).
 - Farben: fast schwarz-weiß. Grund #EFEDE8, Fläche #F8F7F4, Karten weiß, Titel und
   Knöpfe #141413; Petrol #0B6666 nur als sparsamer Akzent (Links, Fokus).
-  Logo und Schriftzug-Verlauf #8A8780 → #141413 (auf dunklem Grund → #FFFFFF).
+  Logo „T mit Kopf“ einfarbig #141413 (auf dunklem Grund #FFFFFF), Quelle `logo-entwuerfe/final.py`,
+  Varianten und Regeln in `logo/`; Schriftzug-Verlauf #8A8780 → #141413 (dunkel → #FFFFFF).
 - Barrierefreiheit: Kontrast ≥ 4.5:1, Fokus sichtbar, echte Buttons/Links/Labels,
   Handy ab 360 px ohne waagerechtes Scrollen.
 

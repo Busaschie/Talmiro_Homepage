@@ -1,7 +1,6 @@
 ---
-//import logo from '../assets/logo-mark.webp';
 import logoHell from '../assets/logo-talmiro.svg';
-import logoDunkel from '../assets/logo-mark.webp';
+import logoDunkel from '../assets/logo-talmiro-hell.svg';
 import { STELLEN_IN_NAVIGATION } from '../config';
 
 // lang: Sprache der Kopfzeile (Stellenseiten gibt es auch auf Englisch). stellen: Menüpunkt "Stellen" erzwingen (Stellenseiten).
@@ -14,28 +13,23 @@ const T = lang === 'en'
       funktionen: 'Funktionen', ablauf: 'So funktioniert es', einblicke: 'Einblicke', kontrolle: 'Kontrolle', faq: 'FAQ', stellen: 'Stellen', cta: 'Pilotplatz anfragen' };
 const zeigeStellen = STELLEN_IN_NAVIGATION || stellen;
 const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
-// Bildmarke (200x159) wird auf 50x40 px angezeigt.
+// Bildmarke (226x208) wird auf 48x44 px angezeigt.
 ---
 <header class="kopf" data-dunkel={T.dunkel} data-hell={T.hell} data-menue-auf={T.menueAuf} data-menue-zu={T.menueZu}>
   <div class="kopf-innen">
-    <!--a href="/" class="marke" aria-label={T.start}>
-      <img src={logo.src} alt="" width="55" height="40" class="marke-bild" />
-      <span class="wortmarke">TALMIRO</span>
-    </a-->
-
     <a href="/" class="marke" aria-label={T.start}>
       <img
           src={logoHell.src}
           alt=""
-          width="55"
-          height="40"
+          width="48"
+          height="44"
           class="marke-bild marke-hell"
       />
       <img
           src={logoDunkel.src}
           alt=""
-          width="55"
-          height="40"
+          width="48"
+          height="44"
           class="marke-bild marke-dunkel"
       />
       <span class="wortmarke">TALMIRO</span>

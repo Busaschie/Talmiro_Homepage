@@ -254,12 +254,11 @@ html.js .nav .theme-knopf { display: inline-flex; }
 @media (prefers-reduced-motion: reduce) { .kopf { transition: none; } }
 .kopf-innen { max-width: var(--breite); margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .marke { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.marke-bild { display: block; width: 72px; height: 52px; margin: -4px 0; border-radius: 4px; }
-@media (max-width: 480px) { .marke-bild { width: 62px; height: 45px; margin: -2px 0; } }
+.marke-bild { display: block; width: 48px; height: 44px; }
+@media (max-width: 480px) { .marke-bild { width: 41px; height: 38px; } }
 /* Logo-Umschaltung Hell / Dunkel */
 .marke-dunkel { display: none; }
 .marke-hell { display: block; }
-.marke-dunkel { filter: grayscale(1) brightness(1.5); }
 
 :root[data-theme='dark'] .marke-hell { display: none; }
 :root[data-theme='dark'] .marke-dunkel { display: block; }
@@ -269,18 +268,18 @@ html.js .nav .theme-knopf { display: inline-flex; }
   :root:not([data-theme='light']) .marke-dunkel { display: block; }
 }
 
-/* Hero-Wasserzeichen: hell das Markenlogo (SVG), dunkel das blaue WebP */
+/* Hero-Wasserzeichen: hell das schwarze, dunkel das weiße Zeichen */
 .hero::before {
   background-image: url('../assets/logo-talmiro.svg');
 }
 
 :root[data-theme='dark'] .hero::before {
-  background-image: url('../assets/logo-2_gross.webp');
+  background-image: url('../assets/logo-talmiro-hell.svg');
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .hero::before {
-    background-image: url('../assets/logo-2_gross.webp');
+    background-image: url('../assets/logo-talmiro-hell.svg');
   }
 }
 .wortmarke { font-family: var(--font-h); font-weight: 800; font-size: 22px; letter-spacing: 2px; color: var(--titel); background: var(--grad-logo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -318,19 +317,19 @@ html.js .nav .theme-knopf { display: inline-flex; }
   filter: grayscale(1);
 }
 
-/* Hell (Standard): SVG in Navy und Petrol */
+/* Hell (Standard): schwarzes Zeichen */
 :root {
   --wz-bild: url('../assets/logo-talmiro.svg');
 }
 
-/* Dunkel: blaues WebP */
+/* Dunkel: weißes Zeichen */
 :root[data-theme='dark'] {
-  --wz-bild: url('../assets/logo-2_gross.webp');
+  --wz-bild: url('../assets/logo-talmiro-hell.svg');
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --wz-bild: url('../assets/logo-2_gross.webp');
+    --wz-bild: url('../assets/logo-talmiro-hell.svg');
   }
 }
 .hero .wrap { position: relative; z-index: 1; }

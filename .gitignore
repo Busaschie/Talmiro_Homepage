@@ -19,3 +19,8 @@ logo_neu/
 
 # Gestaltungs-Entwurf als eigene Projektkopie, nicht ins Repo
 new/
+
+# Logo-Entwürfe: nur die Quellen der Endfassung, Entwurfsbilder bleiben lokal
+logo-entwuerfe/*
+!logo-entwuerfe/bauen.py
+!logo-entwuerfe/final.py
