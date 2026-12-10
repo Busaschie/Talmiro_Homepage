@@ -1,4 +1,5 @@
 ---
+import Wortmarke from './Wortmarke.astro';
 import logoHell from '../assets/logo-talmiro.svg';
 import logoDunkel from '../assets/logo-talmiro-hell.svg';
 import { STELLEN_IN_NAVIGATION } from '../config';
@@ -32,7 +33,7 @@ const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
           height="44"
           class="marke-bild marke-dunkel"
       />
-      <span class="wortmarke">TALMIRO</span>
+      <Wortmarke />
     </a>
     <!-- Mobil (bis 1000 px): Design-Umschalter und Menü-Button. Beide nur mit JavaScript sichtbar, sonst bleibt die Navigation offen. -->
     <div class="kopf-aktionen">

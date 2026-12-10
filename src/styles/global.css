@@ -73,8 +73,6 @@
   --skip-text: #ffffff;
 
   /* Logo-Schriftzug (der einzige Verlauf) */
-  --grad-logo: linear-gradient(90deg, #8A8780 0%, #141413 100%);
-  --grad-footer: linear-gradient(90deg, #8A8780 0%, #FFFFFF 100%);
 
   /* Hintergrund hinter den Screenshots unter „Einblicke“ (passt zu den Bildern der Oberfläche) */
   --einblick-hell-bg: #F8F7F4;
@@ -144,7 +142,6 @@
   --fokus: #4cc7c2;
   --skip-bg: #F3F1EC;
   --skip-text: #141413;
-  --grad-logo: linear-gradient(90deg, #8A8780 0%, #FFFFFF 100%);
   --geraet-rahmen: #3A3935;
   --geraet-fuss: #4F4D48;
   --geraet-kerbe: #3A3935;
@@ -188,7 +185,6 @@
     --fokus: #4cc7c2;
     --skip-bg: #F3F1EC;
     --skip-text: #141413;
-    --grad-logo: linear-gradient(90deg, #8A8780 0%, #FFFFFF 100%);
     --geraet-rahmen: #3A3935;
     --geraet-fuss: #4F4D48;
     --geraet-kerbe: #3A3935;
@@ -282,7 +278,7 @@ html.js .nav .theme-knopf { display: inline-flex; }
     background-image: url('../assets/logo-talmiro-hell.svg');
   }
 }
-.wortmarke { font-family: var(--font-h); font-weight: 800; font-size: 22px; letter-spacing: 2px; color: var(--titel); background: var(--grad-logo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.wortmarke { display: block; flex: none; width: auto; height: 16px; color: var(--titel); }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 15px; }
 .nav a { color: var(--text); text-decoration: none; padding: 6px 0; }
 .nav a:hover { color: var(--link); }
@@ -551,7 +547,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .footer { background: var(--footer-bg); }
 .footer-innen { max-width: var(--breite); margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 .footer-marke { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.footer .wortmarke { font-size: 20px; background: var(--grad-footer); -webkit-background-clip: text; background-clip: text; }
+.footer .wortmarke { height: 15px; color: #F3F1EC; }
 .footer-marke span:last-child { font-size: 14px; color: var(--footer-text); }
 .footer a { color: var(--footer-text); }
 .footer-marke a { color: var(--footer-link); }
