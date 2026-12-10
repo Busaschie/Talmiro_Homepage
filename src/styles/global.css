@@ -427,7 +427,7 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .einblick { margin: 0; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .einblick-handy { align-items: center; }
 .einblick-handy .telefon { width: 100%; max-width: 260px; }
-.einblick-handy .telefon-schirm { aspect-ratio: 1080 / 2205; }
+.einblick-handy .telefon-schirm { aspect-ratio: 1080 / 2030; }
 .einblick figcaption { font-size: 15px; line-height: 1.55; color: var(--text-2); }
 .einblick figcaption strong { color: var(--titel); }
 .einblick-handy figcaption { max-width: 260px; }
@@ -438,7 +438,7 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .einblick-bild img { width: 100%; height: 100%; object-fit: contain; object-position: top; }
 .einblick-hell .laptop-inner, .einblick-hell .telefon-schirm { background: var(--einblick-hell-bg); }
 .einblick-dunkel .laptop-inner, .einblick-dunkel .telefon-schirm { background: var(--einblick-dunkel-bg); }
-.einblick-admin .laptop-inner { aspect-ratio: 1918 / 1024; }
+.einblick-admin .laptop-inner { aspect-ratio: 1918 / 975; }
 /* Laptop-Rahmen (nur CSS) */
 .laptop { width: 100%; }
 .laptop-rahmen { background: var(--geraet-rahmen); border-radius: 7px 7px 1.5px 1.5px; padding: 10px 10px 12px; }

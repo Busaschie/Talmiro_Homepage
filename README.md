@@ -17,7 +17,7 @@ npm run preview    # dist/ lokal ansehen
 npm run assets     # Bildmarke und Favicons neu aus _entwurf/talmiro-logo.jpg erzeugen (nur bei neuem Logo)
 npm run video      # Demo-Video neu aufbereiten (braucht ffmpeg), siehe „Hero-Video“
 npm run vorlagen   # wie build, erzeugt zusätzlich die Vorlagen für das CRM nach jobs/_vorlagen (nur auf ausdrücklichen Befehl), siehe „Stellenbörse“
-npm run einblicke  # Screenshots für „Einblicke“ aus _entwurf aufbereiten (Handy-Bilder zuschneiden)
+npm run einblicke  # Screenshots für „Einblicke“ aus _entwurf aufbereiten (zuschneiden)
 ```
 
 ## Aufbau
@@ -140,7 +140,7 @@ räumt auf. Es bricht ab, wenn schon eine `kontakt.config.php` im Projektordner 
 
 - Komponente `src/components/Einblicke.astro`, zwei Gruppen mit `h3`: „Weboberfläche“ (Raster 2×2: oben hell, unten dunkel, links Laptop, rechts Handy) und „Verwaltung“ (zwei Laptop-Bilder, hell und dunkel; am Handy untereinander).
 - Bilder: `hell-laptop`, `hell-handy`, `dunkel-laptop`, `dunkel-handy`, `admin-hell`, `admin-dunkel` (webp/png/jpg) in `src/assets/einblicke/`. Fehlt ein Bild, bleibt der Platzhalter „Bild folgt“. Astro erzeugt AVIF/WebP in mehreren Größen (`loading="lazy"`); ein Klick öffnet das Bild groß in einem `<dialog>`.
-- Neu erzeugen aus `_entwurf/ui-laptop-hell.webp`, `ui-laptop-dunkel.webp`, `ui-handy-hell.webp`, `ui-handy-dunkel.webp`, `admin-laptop-hell.webp`, `admin-laptop-dunkel.webp`: `npm run einblicke` (Skript `scripts/make-einblicke.mjs`). Bei den Handy-Bildern werden Systemstatusleiste oben (ca. 132 px) und Gestenleiste unten (ca. 63 px) abgeschnitten; die Grenzen werden am Bild gesucht, beide Bilder bekommen denselben Zuschnitt. Die Admin-Bilder werden nicht beschnitten.
+- Neu erzeugen aus `_entwurf/ui-hell.png`, `ui-dunkel.png`, `ui-handy-hell.jpg`, `ui-handy-dunkel.jpg`, `verwaltung-hell.png`, `verwaltung-dunkel.png`: `npm run einblicke` (Skript `scripts/make-einblicke.mjs`). Oben wird die Fensterkante abgeschnitten. Die Screenshots der Verwaltung dürfen unten links keine E-Mail-Adresse zeigen. Ändern sich die Bildmaße, die `aspect-ratio`-Werte in `global.css` anpassen.
 - Laptop-Rahmen: Weboberfläche 1918 / 930, Verwaltung 1918 / 1024; das Bild sitzt oben (`object-position: top`) und wird nicht verzerrt, ein übrig bleibender Streifen hat die Hintergrundfarbe des Screenshots. Der Handy-Rahmen hat das Format des zugeschnittenen Bildes (1080 / 2205).
 - Alt-Texte und Bildunterschriften stehen im Kopf der Komponente. **Nur Testdaten auf den Screenshots.**
 
