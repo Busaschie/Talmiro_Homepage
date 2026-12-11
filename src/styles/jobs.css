@@ -74,14 +74,11 @@
 .job-form[hidden], .job-chips[hidden], .job-empty[hidden] { display: none; }
 .job-field { position: relative; flex: 1 1 240px; display: flex; align-items: center; }
 .job-field svg { position: absolute; left: 14px; color: var(--text-3); pointer-events: none; }
-.job-field input { width: 100%; min-height: 48px; padding: 10px 14px 10px 42px; border: 1px solid var(--feld-rand); border-radius: 10px; background: var(--karte); color: var(--text); font: inherit; }
+.job-field input, .job-field select { width: 100%; min-height: 48px; padding: 10px 14px 10px 42px; border: 1px solid var(--feld-rand); border-radius: 10px; background: var(--karte); color: var(--text); font: inherit; }
+.job-field select { padding-right: 10px; text-overflow: ellipsis; cursor: pointer; }
+.job-field-bereich { flex: 0 1 290px; }
 .job-field input::placeholder { color: var(--text-3); opacity: 1; }
 .job-submit { min-height: 48px; }
-
-.job-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.job-chip { min-height: 36px; padding: 6px 14px; border: 1px solid var(--linie-stark); border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; cursor: pointer; }
-.job-chip:hover { border-color: var(--link); color: var(--titel); }
-.job-chip[aria-pressed='true'] { background: var(--knopf-bg); border-color: var(--knopf-bg); color: var(--knopf-text); }
 
 .job-empty { padding: 28px; text-align: center; background: var(--flaeche); border-radius: 16px; color: var(--text-2); }
 .job-empty strong { display: block; margin-bottom: 6px; color: var(--titel); }
@@ -95,7 +92,6 @@
 .job-pane[hidden] { display: none !important; }
 /* Mit JavaScript (html.js, früh gesetzt von reveal-init.js) steht das Formular schon beim ersten Zeichnen da: keine Layoutverschiebung */
 html.js .job-form { display: flex; }
-html.js .job-chips { min-height: 36px; }
 .job-pane-hint { margin: 0; color: var(--text-2); }
 .job-built { display: flex; flex-direction: column; gap: 24px; }
 .job-open { display: inline-block; padding: 11px 20px; border: 1px solid var(--knopf-rand-text); border-radius: 12px; color: var(--knopf-rand-text); text-decoration: none; font-weight: 600; }
@@ -154,7 +150,7 @@ html.js .job-chips { min-height: 36px; }
 .job-note { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 14px 16px; background: var(--flaeche); border-radius: 12px; color: var(--text-2); line-height: 1.55; }
 .job-note svg { flex: none; margin-top: 2px; color: var(--icon); }
 .job-built .job-legal { margin: 0; }
-.job-back:focus-visible, .job-copy:focus-visible, .job-open:focus-visible, .job-chip:focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
+.job-back:focus-visible, .job-copy:focus-visible, .job-open:focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
 @media (min-width: 700px) {
   /* Titel läuft mit, die Knöpfe bleiben unter dem Seitenkopf sichtbar */
   .job-page .job-header { display: contents; }
@@ -177,7 +173,6 @@ html.js .job-chips { min-height: 36px; }
 html.js [data-job-body]:not(.is-enhanced),
 html.js article.job:not(.is-enhanced) { visibility: hidden; animation: job-notfall 0s linear 2.5s forwards; }
 @keyframes job-notfall { to { visibility: visible; } }
-/* Schmal: Platz für zwei Chip-Zeilen vorhalten, damit die Kacheln beim Einfügen der Chips nicht springen */
 @media (max-width: 559px) {
-  html.js .job-chips { min-height: 80px; align-content: flex-start; }
+  .job-field-bereich { flex-basis: 100%; }
 }

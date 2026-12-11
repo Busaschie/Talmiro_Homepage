@@ -10,8 +10,8 @@
 
   var en = (document.documentElement.lang || 'de').toLowerCase().indexOf('en') === 0;
   var T = en
-    ? { bereich: 'Area', ort: 'Location', alle: 'All', keine: 'No positions match your selection.', stellen: 'Open positions', neu: 'New', seite: 'Open page', kopieren: 'Copy link', kopiert: 'Link copied', blick: 'At a glance', fehler: 'The preview could not be loaded.', hinweis: 'Select a position on the left.' }
-    : { bereich: 'Bereich', ort: 'Ort', alle: 'Alle', keine: 'Keine Stelle passt zu Ihrer Auswahl.', stellen: 'Offene Stellen', neu: 'Neu', seite: 'Seite öffnen', kopieren: 'Link kopieren', kopiert: 'Link kopiert', blick: 'Auf einen Blick', fehler: 'Die Vorschau konnte nicht geladen werden.', hinweis: 'Wählen Sie links eine Stelle aus.' };
+    ? { bereich: 'Area', ort: 'Location', alle: 'All', alleBereiche: 'All areas', keine: 'No positions match your selection.', stellen: 'Open positions', neu: 'New', seite: 'Open page', kopieren: 'Copy link', kopiert: 'Link copied', blick: 'At a glance', fehler: 'The preview could not be loaded.', hinweis: 'Select a position on the left.' }
+    : { bereich: 'Bereich', ort: 'Ort', alle: 'Alle', alleBereiche: 'Alle Bereiche', keine: 'Keine Stelle passt zu Ihrer Auswahl.', stellen: 'Offene Stellen', neu: 'Neu', seite: 'Seite öffnen', kopieren: 'Link kopieren', kopiert: 'Link kopiert', blick: 'Auf einen Blick', fehler: 'Die Vorschau konnte nicht geladen werden.', hinweis: 'Wählen Sie links eine Stelle aus.' };
 
   // 1. Bewerben: mailto mit Betreff aus data-subject setzen (auch in der Vorschau, deshalb als Funktion).
   // Demo (body[data-stellen-demo], gesetzt vom Build bei STELLEN_DEMO = true): keine Bewerbung per E-Mail, der Link führt zum Pilot-Formular der Startseite.
@@ -268,38 +268,40 @@
       }
     });
 
-    // Bereichs-Chips (erst ab zwei Bereichen)
+    // Bereichs-Auswahl in der Suchzeile vor "Jobs finden" (erst ab zwei Bereichen). Entsteht hier, damit auch schon hochgeladene Listen sie bekommen.
+    if (chipsBox) chipsBox.hidden = true; // Platzhalter der früheren Chips in der Vorlage
     var bereiche = {};
+    var anzahl = {};
     karten.forEach(function (k) {
       var v = k.getAttribute('data-bereich');
-      if (v) bereiche[v] = k.getAttribute('data-bereich-label') || v;
+      if (!v) return;
+      bereiche[v] = k.getAttribute('data-bereich-label') || v;
+      anzahl[v] = (anzahl[v] || 0) + 1;
     });
     var bereichKeys = Object.keys(bereiche).sort(function (a, b) { return bereiche[a].localeCompare(bereiche[b], en ? 'en' : 'de'); });
-    var gewaehlt = '';
-    var chips = [];
+    var feldB = null;
     if (bereichKeys.length > 1) {
+      var huelle = el('div', 'job-field job-field-bereich');
+      huelle.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS.bereich + '</svg>';
+      var label = el('label', 'sr-only', T.bereich);
+      label.setAttribute('for', 'job-b');
+      huelle.appendChild(label);
+      feldB = el('select');
+      feldB.id = 'job-b';
       [''].concat(bereichKeys).forEach(function (key) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'job-chip';
-        b.textContent = key ? bereiche[key] : T.alle;
-        b.setAttribute('aria-pressed', key === '' ? 'true' : 'false');
-        b.addEventListener('click', function () {
-          gewaehlt = key;
-          chips.forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
-          anwenden();
-        });
-        chips.push(b);
-        chipsBox.appendChild(b);
+        var o = el('option', '', key ? bereiche[key] + ' (' + anzahl[key] + ')' : T.alleBereiche);
+        o.value = key;
+        feldB.appendChild(o);
       });
-    } else {
-      chipsBox.hidden = true;
+      huelle.appendChild(feldB);
+      form.insertBefore(huelle, form.querySelector('[type="submit"]'));
     }
 
     var aktuell = null;
     function anwenden() {
       var q = norm(feldQ.value).split(/\s+/).filter(Boolean);
       var o = norm(feldL.value).trim();
+      var gewaehlt = feldB ? feldB.value : '';
       var sichtbar = 0;
       karten.forEach(function (k) {
         var ok = (!gewaehlt || k.getAttribute('data-bereich') === gewaehlt) &&
@@ -319,6 +321,7 @@
     }
     feldQ.addEventListener('input', anwenden);
     feldL.addEventListener('input', anwenden);
+    if (feldB) feldB.addEventListener('change', anwenden);
     form.addEventListener('submit', function (e) { e.preventDefault(); anwenden(); });
 
     // ---------------------------------------------------------- Vorschau
