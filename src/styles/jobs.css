@@ -1,5 +1,5 @@
 /* Stellenseiten (/jobs/, /jobs/en/). Nutzt die Variablen aus global.css (hell/dunkel). Markup-Vertrag mit dem CRM: siehe README. */
-.job-wrap { padding-block: 64px 96px; display: flex; flex-direction: column; gap: 24px; max-width: 880px; }
+.job-wrap { padding-block: 24px 96px; display: flex; flex-direction: column; gap: 24px; max-width: 880px; }
 .job-wrap h1 { margin: 0; font-size: clamp(32px, 6vw, 48px); line-height: 1.12; font-weight: 800; color: var(--titel); }
 .job-zurueck { margin: 0; font-size: 15px; }
 .job-count { margin: 0; color: var(--text-2); font-size: 15px; }
@@ -60,7 +60,7 @@
 .job-vergeben-links { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 16px; }
 
 @media (max-width: 560px) {
-  .job-wrap { padding-block: 40px 72px; }
+  .job-wrap { padding-block: 16px 72px; }
   .job-facts { grid-template-columns: 1fr; gap: 2px; padding: 16px 18px; }
   .job-facts dd { margin-bottom: 10px; }
   .job-card { padding: 18px; }

@@ -4,15 +4,14 @@ import logoHell from '../assets/logo-talmiro.svg';
 import logoDunkel from '../assets/logo-talmiro-hell.svg';
 import { STELLEN_IN_NAVIGATION } from '../config';
 
-// lang: Sprache der Kopfzeile (Stellenseiten gibt es auch auf Englisch). stellen: Menüpunkt "Stellen" erzwingen (Stellenseiten).
-interface Props { lang?: 'de' | 'en'; stellen?: boolean }
-const { lang = 'de', stellen = false } = Astro.props;
+// lang: Sprache der Kopfzeile (Stellenseiten gibt es auch auf Englisch).
+interface Props { lang?: 'de' | 'en' }
+const { lang = 'de' } = Astro.props;
 const T = lang === 'en'
   ? { start: 'Talmiro – home page', dunkel: 'Switch to dark mode', hell: 'Switch to light mode', menueAuf: 'Open menu', menueZu: 'Close menu', nav: 'Main navigation',
       funktionen: 'Features', ablauf: 'How it works', agenten: 'Agents', einblicke: 'Insights', kontrolle: 'Control', faq: 'FAQ', stellen: 'Jobs', cta: 'Request a pilot spot' }
   : { start: 'Talmiro – zur Startseite', dunkel: 'Dunkles Design einschalten', hell: 'Helles Design einschalten', menueAuf: 'Menü öffnen', menueZu: 'Menü schließen', nav: 'Hauptnavigation',
       funktionen: 'Funktionen', ablauf: 'So funktioniert es', agenten: 'Agenten', einblicke: 'Einblicke', kontrolle: 'Kontrolle', faq: 'FAQ', stellen: 'Stellen', cta: 'Pilotplatz anfragen' };
-const zeigeStellen = STELLEN_IN_NAVIGATION || stellen;
 const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
 // Bildmarke (226x208) wird auf 48x44 px angezeigt.
 ---
@@ -54,7 +53,7 @@ const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
       <a href="/#einblicke">{T.einblicke}</a>
       <a href="/#kontrolle">{T.kontrolle}</a>
       <a href="/#faq">{T.faq}</a>
-      {zeigeStellen && <a href={stellenUrl}>{T.stellen}</a>}
+      {STELLEN_IN_NAVIGATION && <a href={stellenUrl}>{T.stellen}</a>}
       <!-- Desktop: Design-Umschalter rechts vor dem Pilot-Button -->
       <button type="button" class="theme-knopf" aria-label={T.dunkel} aria-pressed="false">
         <svg class="ic-mond" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>

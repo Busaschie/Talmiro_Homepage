@@ -46,7 +46,7 @@ const skip = lang === 'en' ? 'Skip to content' : 'Zum Inhalt springen';
   </head>
   <body class="job-seite" data-stellen-demo={STELLEN_DEMO ? '' : undefined}>
     <a class="skip" href="#main">{skip}</a>
-    <Header lang={lang} stellen />
+    <Header lang={lang} />
     <main id="main" class={mainClass}>
       <slot />
     </main>

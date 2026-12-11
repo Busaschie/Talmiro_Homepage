@@ -1,6 +1,6 @@
 // Schalter der Website.
 // Menüpunkt "Stellen" in der Navigation (führt zu /jobs/). Erst auf true setzen, wenn die Stellenbörse live ist.
-// Auf den Stellenseiten selbst (/jobs/, /jobs/en/) erscheint der Menüpunkt immer.
+// Gilt auch für die Stellenseiten selbst (gleiche Kopfzeile wie die Startseite).
 export const STELLEN_IN_NAVIGATION = false;
 
 // Stellenbörse als Demo (true) oder echt (false). Bei true sind /jobs/ und /jobs/en/ reine Beispielseiten: noindex/nofollow (Meta-Tag der Vorlagen,
