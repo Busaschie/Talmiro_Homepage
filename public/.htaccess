@@ -104,9 +104,16 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # Skripte unter /js und form-zeit.js sind nicht gehasht: kurz cachen
-<FilesMatch "^(form-zeit|reveal-init)\.js$">
+<FilesMatch "^(form-zeit|reveal-init|jobs)\.js$">
   <IfModule mod_expires.c>
     ExpiresByType application/javascript "access plus 1 day"
     ExpiresByType text/javascript "access plus 1 day"
+  </IfModule>
+</FilesMatch>
+
+# /css/jobs.css hat einen festen Namen ohne Version (hochgeladene Stellenseiten zeigen darauf): nur 1 Tag cachen
+<FilesMatch "^jobs\.css$">
+  <IfModule mod_expires.c>
+    ExpiresByType text/css "access plus 1 day"
   </IfModule>
 </FilesMatch>
