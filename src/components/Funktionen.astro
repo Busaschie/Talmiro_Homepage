@@ -1,15 +1,17 @@
 ---
 // Icons: Feather-Stil, wie im Entwurf (innerer SVG-Inhalt)
+// Punkte: Text, oder { text, sprache } (per Sprache steuerbar), oder { text, href, rest } (mit Link)
+const mikrofon = '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line>';
 const gruppen = [
   {
     titel: 'Kandidaten und Lebensläufe',
     icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line>',
     punkte: [
-      'CVs aus Postfach oder Ordner einlesen (PDF, Word)',
+      { text: 'CVs aus Postfach oder Ordner einlesen (PDF, Word)', sprache: true },
       'Profil automatisch anlegen, Dubletten erkennen',
-      'Stationen, Ausbildung, Kompetenzen, Sprachen per Sprache ändern',
-      'Gehaltswunsch, Verfügbarkeit, Wechselbereitschaft festhalten',
-      'Kandidatensuche und CV-Versionen',
+      { text: 'Stationen, Ausbildung, Kompetenzen, Sprachen ändern', sprache: true },
+      { text: 'Gehaltswunsch, Verfügbarkeit, Wechselbereitschaft festhalten', sprache: true },
+      { text: 'Kandidatensuche und CV-Versionen', sprache: true },
       'Bestand übernehmen: Kandidaten, Firmen und Ansprechpartner aus CSV oder Excel, mit Probelauf und Dublettenprüfung',
     ],
   },
@@ -24,42 +26,42 @@ const gruppen = [
     titel: 'Überall dabei',
     icon: '<rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>',
     punkte: [
-      'Sprachsteuerung über die Claude-App am Handy',
+      { text: 'Sprachsteuerung über die Claude-App am Handy', sprache: true },
       'Übersichtliche Weboberfläche für Desktop und Handy, hell und dunkel',
-      'Mandate, Kandidaten und Firmen jederzeit nachschlagen',
+      { text: 'Mandate, Kandidaten und Firmen jederzeit nachschlagen', sprache: true },
     ],
   },
   {
     titel: 'Notizen und Wiedervorlagen',
     icon: '<path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path>',
     punkte: [
-      'Gesprächsnotizen direkt diktieren',
-      'Wiedervorlagen anlegen, verschieben, erledigen',
+      { text: 'Gesprächsnotizen direkt diktieren', sprache: true },
+      { text: 'Wiedervorlagen anlegen, verschieben, erledigen', sprache: true },
       'Chronik je Kandidat und Firma: Notizen, Mails, Antworten, Stufen',
-      'Tagesübersicht: was heute fällig ist',
+      { text: 'Tagesübersicht: was heute fällig ist', sprache: true },
     ],
   },
   {
     titel: 'Mandate und Kunden',
     icon: '<rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>',
     punkte: [
-      'Neukunde mit Firma, Ansprechpartner und Auftrag in einem Satz',
-      'Muss- und Kann-Kriterien je Mandat',
-      'Matching mit Begründung: passende Kandidaten aus Ihrem Bestand, je Kriterium mit Fundstelle im Lebenslauf',
+      { text: 'Neukunde mit Firma, Ansprechpartner und Auftrag in einem Satz', sprache: true },
+      { text: 'Muss- und Kann-Kriterien je Mandat', sprache: true },
+      { text: 'Matching mit Begründung: passende Kandidaten aus Ihrem Bestand, je Kriterium mit Fundstelle im Lebenslauf', sprache: true },
       'Hinweis bei neuem Lebenslauf und neuem Auftrag, ob und wo etwas passt',
       'Geschützte Merkmale fließen nie in den Abgleich ein',
-      'Pipeline mit Stufen und lückenlosem Stufenverlauf',
-      'Firmen- und Ansprechpartnerdaten pflegen',
+      { text: 'Pipeline mit Stufen und lückenlosem Stufenverlauf', sprache: true },
+      { text: 'Firmen- und Ansprechpartnerdaten pflegen', sprache: true },
     ],
   },
   {
     titel: 'E-Mail und Kommunikation',
     icon: '<rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22 6 12 13 2 6"></polyline>',
     punkte: [
-      'Kandidatenprofil an Kunden – nur mit Zustimmung des Kandidaten',
-      'E-Mails an Kandidaten und Kunden mit Ihrer Signatur',
-      'Serien-Mails an alle Kandidaten oder an alle eines Mandats – an jeden, der eingewilligt hat',
-      'Absagen einzeln oder gesammelt, wenn die Stelle besetzt ist',
+      { text: 'Kandidatenprofil an Kunden – nur mit Zustimmung des Kandidaten', sprache: true },
+      { text: 'E-Mails an Kandidaten und Kunden mit Ihrer Signatur', sprache: true },
+      { text: 'Serien-Mails an alle Kandidaten oder an alle eines Mandats – an jeden, der eingewilligt hat', sprache: true },
+      { text: 'Absagen einzeln oder gesammelt, wenn die Stelle besetzt ist', sprache: true },
       'Antworten landen automatisch in der Chronik',
     ],
   },
@@ -67,8 +69,8 @@ const gruppen = [
     titel: 'Stellenanzeigen und Sourcing',
     icon: '<path d="M3 11l18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>',
     punkte: [
-      'Stellenausschreibung aus dem Mandat erstellen – anonym und AGG-konform formuliert',
-      'Texte für LinkedIn zum Kopieren, inklusive Boolean-Suchstring',
+      { text: 'Stellenausschreibung aus dem Mandat erstellen – anonym und AGG-konform formuliert', sprache: true },
+      { text: 'Texte für LinkedIn zum Kopieren, inklusive Boolean-Suchstring', sprache: true },
       'Stellenbörse auf Ihrer Website, Deutsch und Englisch',
       'Google-Jobs-Auszeichnung und automatische Meldung an Google',
       'Anzeige verschwindet von selbst, wenn die Stelle besetzt ist',
@@ -78,10 +80,10 @@ const gruppen = [
     titel: 'Verträge und Rechnungen',
     icon: '<path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"></path><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"></polygon>',
     punkte: [
-      'Vertrag aus Ihrer Vorlage, digital unterschreiben lassen',
+      { text: 'Vertrag aus Ihrer Vorlage, digital unterschreiben lassen', sprache: true },
       'Status „unterschrieben“ automatisch, Erinnerungen an Kunden',
-      'Vertrag ändern oder stornieren per Zuruf',
-      'Rechnung nach der Vermittlung als PDF mit Stopp-Fenster',
+      { text: 'Vertrag ändern oder stornieren per Zuruf', sprache: true },
+      { text: 'Rechnung nach der Vermittlung als PDF mit Stopp-Fenster', sprache: true },
     ],
   },
   {
@@ -90,8 +92,8 @@ const gruppen = [
     punkte: [
       'Morgen-Briefing per E-Mail: Termine, Fälliges, Neues',
       'Tageshinweis: was seit gestern neu ist, mit Angebot zum Abgleich',
-      'Kontaktpflege: wen Sie wieder ansprechen sollten',
-      'Nachfass-Assistent bei ausbleibender Kundenrückmeldung',
+      { text: 'Kontaktpflege: wen Sie wieder ansprechen sollten', sprache: true },
+      { text: 'Nachfass-Assistent bei ausbleibender Kundenrückmeldung', sprache: true },
       'Versandbestätigungen und Tageszusammenfassung',
     ],
   },
@@ -111,7 +113,7 @@ const gruppen = [
   <div class="wrap">
     <div class="kopfzeile kopfzeile-breit">
       <h2 id="funktionen-titel">Alle Funktionen im Überblick</h2>
-      <p class="einleitung">Vom ersten Lebenslauf bis zur Rechnung nach der Vermittlung – in einem System, per Sprache oder Klick.</p>
+      <p class="einleitung">Vom ersten Lebenslauf bis zur Rechnung nach der Vermittlung – in einem System, <span class="nobr"><span class="chip">per Sprache</span> <span aria-hidden="true">(<svg class="mikro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={mikrofon}></svg>)</span></span> oder Klick.</p>
     </div>
     <div class="raster-funk">
       {gruppen.map((g) => (
@@ -120,11 +122,16 @@ const gruppen = [
             <span class="funk-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={g.icon}></svg></span>
             <h3>{g.titel}</h3>
           </div>
-          <ul>{g.punkte.map((p) => (
-              typeof p === 'string'
-                  ? <li>{p}</li>
-                  : <li><a href={p.href}>{p.text}</a>{p.rest}</li>
-          ))}</ul>
+          <ul>{g.punkte.map((punkt) => {
+            const p = typeof punkt === 'string' ? { text: punkt } : punkt;
+            return (
+              <li>
+                {p.sprache && <span class="punkt-zeichen" aria-hidden="true" title="per Sprache"><svg class="mikro" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={mikrofon}></svg></span>}
+                {p.href ? <><a href={p.href}>{p.text}</a>{p.rest}</> : p.text}
+                {p.sprache && <span class="sr-only">, per Sprache</span>}
+              </li>
+            );
+          })}</ul>
         </div>
       ))}
     </div>
