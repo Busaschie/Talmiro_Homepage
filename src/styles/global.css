@@ -485,6 +485,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .kontrolle, .agenten, .pilot { background: var(--flaeche); }
 .kontrolle .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
 .kontrolle-kopf { flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px; }
+/* Figur nur, wenn Kopf und Karten nebeneinander stehen (360 + 48 + 560 + Rand) */
+.kontrolle-figur { display: none; align-self: center; width: auto; height: 460px; margin-top: 16px; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+@media (min-width: 1032px) { .kontrolle-figur { display: block; } }
 .kontrolle-raster { flex: 999 1 560px; min-width: 0; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
 /* Acht Karten: nur 1 oder 2 Spalten, damit die letzte Reihe nie ungleich ist */
 @media (min-width: 560px) { .kontrolle-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
