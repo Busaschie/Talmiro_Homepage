@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Mail-Konnektor: nur Funktionen nennen, die er wirklich hat.
+const funktionen = [
+  ['Überblick', 'Postfächer, Ordner, Ungelesenes, geplante Versände.', 'Was ist neu im Postfach Info?'],
+  ['Suchen', 'Absender, Empfänger, Betreff, Text, Zeitraum, ungelesen, Anhang.', 'Suche die Mails von Frau Muster seit Montag.'],
+  ['Lesen', 'Einzelne Mails und ganze Verläufe, Text aus PDF-, Word- und Textanhängen.', 'Was steht im Anhang?'],
+  ['Schreiben', 'Neu, antworten, allen antworten, weiterleiten, Entwürfe.', 'Antworte, dass Dienstag passt.'],
+  ['Ordnen', 'Verschieben, als gelesen markieren, Spam, Papierkorb und zurück.', 'Lege den Newsletter in den Papierkorb.'],
+  ['Labels', 'Anlegen, umbenennen, setzen, entfernen, löschen.', 'Markiere den Verlauf als Kunde.'],
+  ['Signatur', 'Je Postfach eine eigene, mit Logo, Farbe, Web- und Social-Links.'],
+];
+const regeln = [
+  'Gesendet wird erst nach Vorschau und Ihrem Ja.',
+  'Danach läuft ein Stopp-Fenster. Sofortversand nur, wenn er freigeschaltet ist und Sie ihn ausdrücklich verlangen.',
+  'Nichts wird endgültig gelöscht.',
+  'Je Postfach: nur lesen oder auch schreiben.',
+];
+---
+<Base
+  title="Ihr Postfach per Sprache – Talmiro"
+  description="Ein eigener Konnektor verbindet Claude mit Ihren E-Mail-Postfächern (IMAP/SMTP) am PC und Handy: suchen, lesen, schreiben und ordnen. Gesendet wird erst nach Ihrem Ja."
+  path="/postfach/"
+>
+  <section class="hero" aria-labelledby="postfach-titel">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="postfach-titel">Ihr Postfach per Sprache</h1>
+        <p class="lead">Ein eigener Konnektor verbindet Claude mit Ihren E-Mail-Postfächern (IMAP/SMTP), auch mit mehreren, am PC und Handy.</p>
+        <ul class="pf-kurz">
+          {['Lesen', 'Suchen', 'Schreiben', 'Antworten', 'Weiterleiten', 'Ordnen', 'Labels setzen', 'Anhänge lesen'].map((punkt) => <li>{punkt}</li>)}
+        </ul>
+        <p class="pf-kurz-hinweis">Gesendet wird erst nach Ihrem Ja.</p>
+      </div>
+      <div class="hero-bild">
+        <img
+          class="pf-collage"
+          src="/media/postfach-collage.webp"
+          width="1222"
+          height="1313"
+          alt="Beispiel eines Postfach-Dashboards mit Mailliste, Wetter, Uhr, Ordnern und Kalender"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="geht-titel">
+    <div class="wrap sektion-flex">
+      <h2 id="geht-titel">Was geht</h2>
+      <div class="pf-raster">
+        {funktionen.map(([titel, text, satz]) => (
+          <div class="karte-hell">
+            <h3>{titel}</h3>
+            <p>{text}</p>
+            {satz && <p class="pf-satz">„{satz}“</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-flaeche" aria-labelledby="mehr-titel">
+    <div class="wrap sektion-flex">
+      <h2 id="mehr-titel">Mehr mit Claude</h2>
+      <div class="spalten">
+        <div class="karte-hell">
+          <h3>Übersichten</h3>
+          <p class="pf-satz">„Fasse die ungelesenen Mails aller Postfächer zusammen.“</p>
+        </div>
+        <div class="karte-hell">
+          <h3>Dashboards</h3>
+          <p>Eine eigene Ansicht, die Claude für Sie baut, zum Beispiel Ungelesenes und offene Antworten je Postfach.</p>
+        </div>
+        <div class="karte-hell">
+          <h3>Geplante Aufgaben</h3>
+          <p>Zum Beispiel jeden Werktagmorgen eine Übersicht der neuen Mails. Gesendet wird auch dann nicht ohne Ihr Ja.</p>
+        </div>
+      </div>
+      <p class="preis-hinweis">Dashboards und geplante Aufgaben sind Funktionen von Claude. Sie setzen ein bezahltes Claude-Abo voraus; Verfügbarkeit und Umfang legt Anthropic fest.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pf-kontrolle-titel">
+    <div class="wrap sektion-flex">
+      <h2 id="pf-kontrolle-titel">Sie behalten die Kontrolle</h2>
+      <ul class="pf-raster pf-liste">
+        {regeln.map((regel) => <li class="regel"><p>{regel}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="pf-flaeche" aria-labelledby="grenzen-titel">
+    <div class="wrap sektion-flex">
+      <h2 id="grenzen-titel">Grenzen</h2>
+      <ul class="pf-grenzen">
+        <li>Neue Mails werden ohne Anhänge versendet.</li>
+        <li>Mails dieses Konnektors erscheinen noch nicht in der Chronik des CRM.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero: Text und Collage teilen sich die Breite; ab 944 px nebeneinander (wie Startseite) */
+  .hero-text { flex: 1 1 400px; }
+  .hero-bild { flex: 1 1 440px; min-width: 0; }
+  /* max-width = 640 px Höhe × 1222/1313, so bleibt das Seitenverhältnis erhalten */
+  .pf-collage { display: block; width: 100%; max-width: 596px; height: auto; }
+  /* Kurzüberblick im Hero: Häkchen nur per CSS, Vorlesegeräte lesen nur die Wörter */
+  .pf-kurz { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 24px; max-width: 600px; font-size: 17px; line-height: 1.4; color: var(--text-2); }
+  @media (min-width: 480px) { .pf-kurz { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pf-kurz li { display: flex; align-items: center; gap: 12px; }
+  .pf-kurz li::before { content: ''; flex: none; width: 5px; height: 11px; margin: -3px 3px 0; border: solid var(--titel); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .pf-kurz-hinweis { margin: 0; font-size: 16px; font-weight: 600; color: var(--titel); }
+  .pf-flaeche { background: var(--flaeche); }
+  .pf-raster { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 700px) {
+    .pf-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* ungerade Anzahl: die letzte Karte füllt die Reihe */
+    .pf-raster > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  .karte-hell .pf-satz { margin-top: auto; padding-top: 6px; color: var(--titel); font-weight: 600; }
+  .pf-liste { list-style: none; margin: 0; padding: 0; }
+  .pf-liste p { font-size: 16px; }
+  .pf-grenzen { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+</style>

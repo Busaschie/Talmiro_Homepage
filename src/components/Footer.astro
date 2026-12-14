@@ -13,6 +13,7 @@ const T = lang === 'en'
       <span>{T.prod} <a href="https://www.littlewebman.de" target="_blank" rel="noopener">littlewebman</a></span>
     </div>
     <nav aria-label={T.recht}>
+      {lang === 'de' && <a href="/postfach/">Postfach</a>}
       <a href="/impressum/">{T.impressum}</a>
       <a href="/datenschutz/">{T.datenschutz}</a>
       <a href="/#pilot">{T.kontakt}</a>

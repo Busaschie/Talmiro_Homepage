@@ -344,6 +344,9 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .lead { margin: 0; font-size: 20px; line-height: 1.55; color: var(--text-2); max-width: 600px; }
 .hero-knoepfe { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
 .hero-hinweis { margin: 0; font-size: 14px; color: var(--text-3); }
+/* Hinweis auf den Mail-Konnektor: nur Textlink, Abstand etwas größer als in der Spalte üblich */
+.hero-teaser { margin: 8px 0 0; font-size: 15px; line-height: 1.5; }
+.hero-teaser a { display: inline-block; padding: 4px 0; text-underline-offset: 4px; }
 /* Video-Auswahl unter dem Handy: schlichte Wörter, das aktive liegt auf einer grauen Pille; darunter nur sein Satz.
    Die Pille ist ein Pseudo-Element, damit sich Breite und Lage der Wörter nicht ändern. Textgrau ist hier --text-2 (Kontrast auf dem Schimmer). */
 .video-wahl { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
