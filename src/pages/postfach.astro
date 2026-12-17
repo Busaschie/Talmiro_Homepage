@@ -6,7 +6,7 @@ const funktionen = [
   ['Überblick', 'Postfächer, Ordner, Ungelesenes, geplante Versände.', 'Was ist neu im Postfach Info?'],
   ['Suchen', 'Absender, Empfänger, Betreff, Text, Zeitraum, ungelesen, Anhang.', 'Suche die Mails von Frau Muster seit Montag.'],
   ['Lesen', 'Einzelne Mails und ganze Verläufe, Text aus PDF-, Word- und Textanhängen.', 'Was steht im Anhang?'],
-  ['Schreiben', 'Neu, antworten, allen antworten, weiterleiten, Entwürfe.', 'Antworte, dass Dienstag passt.'],
+  ['Schreiben', 'Neu, antworten, allen antworten, weiterleiten, Entwürfe, mit Anhängen.', 'Antworte, dass Dienstag passt.'],
   ['Ordnen', 'Verschieben, als gelesen markieren, Spam, Papierkorb und zurück.', 'Lege den Newsletter in den Papierkorb.'],
   ['Labels', 'Anlegen, umbenennen, setzen, entfernen, löschen.', 'Markiere den Verlauf als Kunde.'],
   ['Signatur', 'Je Postfach eine eigene, mit Logo, Farbe, Web- und Social-Links.'],
@@ -94,8 +94,9 @@ const regeln = [
     <div class="wrap sektion-flex">
       <h2 id="grenzen-titel">Grenzen</h2>
       <ul class="pf-grenzen">
-        <li>Neue Mails werden ohne Anhänge versendet.</li>
-        <li>Mails dieses Konnektors erscheinen noch nicht in der Chronik des CRM.</li>
+        <li>Anhänge kommen aus vorhandenen Mails, CRM-Dokumenten oder über eine Upload-Seite, nicht direkt aus dem Chat.</li>
+        <li>Alle Anhänge einer Mail zusammen: höchstens 10 MB.</li>
+        <li>Mails erscheinen nur dann in der CRM-Chronik, wenn das je Postfach eingeschaltet ist und die Adresse genau einer Person zugeordnet ist.</li>
       </ul>
     </div>
   </section>
