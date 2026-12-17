@@ -15,7 +15,12 @@ const regeln = [
     <div class="kontrolle-kopf">
       <h2 id="kontrolle-titel">Sie behalten die Kontrolle</h2>
       <p class="einleitung">Ein Assistent, der für Sie handelt, muss berechenbar sein. Deshalb gelten in Talmiro feste Regeln, die keine Eingabe aushebeln kann.</p>
-      <img class="kontrolle-figur" src="/media/talmiro-figur.webp" width="647" height="931" loading="lazy" alt="Gezeichnete Talmiro-Figur mit verschränkten Armen" />
+      <video class="kontrolle-figur figur-hell" width="460" height="792" muted loop playsinline preload="none" poster="/media/talmiro-figur.webp" aria-hidden="true" tabindex="-1" data-figur>
+        <source src="/media/talmiro-figur-hell.mp4" type="video/mp4" />
+      </video>
+      <video class="kontrolle-figur figur-dunkel" width="460" height="792" muted loop playsinline preload="none" poster="/media/talmiro-figur.webp" aria-hidden="true" tabindex="-1" data-figur>
+        <source src="/media/talmiro-figur-dunkel.mp4" type="video/mp4" />
+      </video>
     </div>
     <div class="kontrolle-raster">
       {regeln.map(([t, x, linkText, ziel, danach = '.']) => (
@@ -24,3 +29,33 @@ const regeln = [
     </div>
   </div>
 </section>
+<script>
+  // Nur das im aktuellen Farbschema sichtbare Video lädt und spielt, und nur im Sichtbereich.
+  // Bei reduzierter Bewegung bleibt das Standbild (Poster).
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-figur]')];
+  if (videos.length) {
+    const reduziert = matchMedia('(prefers-reduced-motion: reduce)');
+    const sichtbar = new Map<HTMLVideoElement, boolean>();
+    const aktualisiere = () => {
+      for (const v of videos) {
+        const aktiv = v.offsetParent !== null; // display:none (anderes Schema, Handy) zählt nicht
+        if (aktiv && sichtbar.get(v) && !reduziert.matches && !document.hidden) {
+          v.preload = 'auto';
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      }
+    };
+    const beobachter = new IntersectionObserver((eintraege) => {
+      eintraege.forEach((e) => sichtbar.set(e.target as HTMLVideoElement, e.isIntersecting));
+      aktualisiere();
+    }, { threshold: 0.25 });
+    videos.forEach((v) => beobachter.observe(v));
+    new MutationObserver(aktualisiere).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', aktualisiere);
+    reduziert.addEventListener('change', aktualisiere);
+    document.addEventListener('visibilitychange', aktualisiere);
+    addEventListener('resize', aktualisiere);
+  }
+</script>
