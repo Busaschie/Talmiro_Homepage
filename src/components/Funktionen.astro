@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 // Icons: Feather-Stil, wie im Entwurf (innerer SVG-Inhalt)
 // Punkte: Text, oder { text, sprache } (per Sprache steuerbar), oder { text, href, rest } (mit Link)
 const mikrofon = '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line>';
@@ -109,6 +110,16 @@ const gruppen = [
     ],
   },
 ];
+
+// Widget-Karte: Bilder liegen unter src/assets/widgets/ als widget-vorschau.webp und widget-startbildschirm.webp.
+// Solange eine Datei fehlt, erscheint die Karte ohne dieses Bild (kein kaputter Verweis).
+const widgetDateien = import.meta.glob<{ default: ImageMetadata }>('../assets/widgets/*.webp', { eager: true });
+const widgetBild = (name: string) => widgetDateien[`../assets/widgets/${name}.webp`]?.default;
+const widgetBilder = [
+  { bild: widgetBild('widget-vorschau'), alt: 'Vorschau des Widgets in der Claude-App', unter: 'Vorschau in Claude' },
+  { bild: widgetBild('widget-startbildschirm'), alt: 'Das Widget auf dem Startbildschirm eines Smartphones', unter: 'Auf dem Startbildschirm' },
+].filter((b) => b.bild);
+const widgetIcon = '<rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect>';
 ---
 <section id="funktionen" class="funktionen" aria-labelledby="funktionen-titel">
   <div class="wrap">
@@ -136,5 +147,41 @@ const gruppen = [
         </div>
       ))}
     </div>
+    <div class="widget-reihe">
+      <div class="funk funk-widget-text">
+        <div class="funk-kopf">
+          <span class="funk-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={widgetIcon}></svg></span>
+          <h3>Widgets für den Startbildschirm</h3>
+        </div>
+        <p>Claude baut Ihnen ein Widget mit Zahlen aus Talmiro, zum Beispiel offene Punkte, überfällige Rückmeldungen und der nächste Kandidat. Sie beschreiben es, Claude baut und ändert es.</p>
+        <p class="preis-hinweis">Funktion von Claude, Beta, bezahltes Abo nötig.</p>
+        <p class="preis-hinweis">Die Bilder zeigen ein Android-Gerät. Auf Android und iPhone kann das Aussehen abweichen.</p>
+      </div>
+      {widgetBilder.map((b) => (
+        <figure class="funk funk-widget-bild">
+          <Image src={b.bild} alt={b.alt} widths={[240, 360, 480]} sizes="(min-width: 1000px) 280px, (min-width: 752px) 45vw, 80vw" format="webp" loading="lazy" decoding="async" />
+          <figcaption>{b.unter}</figcaption>
+        </figure>
+      ))}
+    </div>
   </div>
 </section>
+
+<style>
+  .widget-reihe { margin-top: 24px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  /* Die Regeln des Funktionen-Rasters (grid-row, nth-child) gelten hier nicht */
+  .widget-reihe > .funk { grid-row: auto; grid-column: auto; }
+  .funk-widget-text p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+  .funk-widget-text p.preis-hinweis { font-size: 14px; line-height: 1.5; color: var(--text-3); }
+  .funk-widget-bild { margin: 0; align-items: center; min-width: 0; }
+  .funk-widget-bild img { display: block; width: 100%; max-width: 280px; height: auto; border-radius: var(--radius-karte-klein); outline: 1px solid var(--linie); outline-offset: -1px; }
+  .funk-widget-bild figcaption { font-size: 14px; line-height: 1.5; color: var(--text-2); text-align: center; }
+  @media (min-width: 752px) {
+    .widget-reihe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .widget-reihe > .funk-widget-text { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1000px) {
+    .widget-reihe { grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); }
+    .widget-reihe > .funk-widget-text { grid-column: auto; }
+  }
+</style>
