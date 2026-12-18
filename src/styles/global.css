@@ -491,7 +491,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .raster-einblicke, .raster-einblicke.raster-admin { grid-template-columns: 1fr; gap: 40px; }
 }
 
-.kontrolle, .agenten, .pilot { background: var(--flaeche); }
+.kontrolle, .agenten, .pilot, .sprache { background: var(--flaeche); }
 .kontrolle .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
 .kontrolle-kopf { flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px; }
 /* Figur nur, wenn Kopf und Karten nebeneinander stehen (360 + 48 + 560 + Rand) */

@@ -1,0 +1,72 @@
+---
+// Freies Sprechen mit Claude (B-392). Nur Aussagen, die der Sendeablauf der Postfach-Seite deckt.
+const karten = [
+  ['Keine Standardsätze', 'Formulieren Sie frei. Claude versteht auch unvollständige und umgangssprachliche Angaben.'],
+  ['Jederzeit unterbrechen', 'Sie können Claude ins Wort fallen und etwas korrigieren.'],
+  ['Rückfragen in beide Richtungen', 'Sie fragen nach, und Claude fragt nach, wenn etwas unklar ist, zum Beispiel bei zwei gleichnamigen Personen.'],
+  ['Mails nur umreißen', 'Sie sagen, was in die Mail soll, Claude formuliert sie aus. Auf Wunsch liest Claude sie vor, bevor etwas rausgeht.'],
+];
+// [Sprecher, Text]; Sprecher „“ = Regieanweisung
+const beispiele = [
+  {
+    titel: 'Beispiel 1: Notiz mit Rückfrage',
+    zeilen: [
+      ['Sie', '„Notiz zu Frau Muster: Interesse ja, Wechsel ab April. Erinnere mich Freitag.“'],
+      ['Claude', '„Es gibt zwei Frau Muster. Meinen Sie die Vertriebsleiterin aus Berlin oder die Einkäuferin aus München?“'],
+      ['Sie', '„Die aus Berlin. Und nicht Freitag, sondern Montag.“'],
+      ['Claude', '„Notiz bei Frau Muster gespeichert, Wiedervorlage am Montag.“'],
+    ],
+  },
+  {
+    titel: 'Beispiel 2: Mail umreißen und vorlesen lassen',
+    zeilen: [
+      ['Sie', '„Schreib Frau Muster, dass der Termin am Dienstag passt, kurz und freundlich.“'],
+      ['Claude', '„Ich habe die Mail vorbereitet. Soll ich sie vorlesen?“'],
+      ['Sie', '„Ja, lies vor.“'],
+      ['', '(Claude liest die Mail vor.)'],
+      ['Sie', '„Zweiter Satz etwas herzlicher. Ja, senden.“'],
+      ['Claude', '„Die Mail ist zum Senden vorgemerkt; ein Stopp-Fenster läuft noch.“'],
+    ],
+  },
+];
+---
+<section id="sprache" class="sprache" aria-labelledby="sprache-titel">
+  <div class="wrap">
+    <div class="kopfzeile">
+      <h2 id="sprache-titel">Sprechen Sie, wie Sie sprechen</h2>
+      <p class="einleitung">Talmiro bedienen Sie im Gespräch mit Claude. Sie müssen keine festen Sätze oder Befehle lernen: Sagen Sie es so, wie es Ihnen einfällt. Auch Mails müssen Sie nicht ausformulieren.</p>
+    </div>
+    <div class="spalten sprache-karten">
+      {karten.map(([t, x]) => (
+        <div class="karte-hell"><h3>{t}</h3><p>{x}</p></div>
+      ))}
+    </div>
+    <div class="spalten sprache-beispiele">
+      {beispiele.map((b) => (
+        <figure class="karte-hell beispiel">
+          <figcaption>{b.titel} <span class="beispiel-marke">(erfundenes Beispiel, Name frei gewählt)</span></figcaption>
+          {b.zeilen.map(([wer, text]) => (
+            wer
+              ? <p class={`zeile zeile-${wer === 'Sie' ? 'sie' : 'claude'}`}><strong class="sprecher">{wer}:</strong> {text}</p>
+              : <p class="zeile zeile-regie">{text}</p>
+          ))}
+        </figure>
+      ))}
+    </div>
+    <p class="sprache-hinweis">Der Sprachmodus ist eine Funktion der Claude-App; Verfügbarkeit und Umfang legt Anthropic fest. Gesendet wird erst nach Vorschau und Ihrem Ja, danach läuft ein Stopp-Fenster. <a href="#kontrolle">Mehr unter „Sie behalten die Kontrolle“</a>.</p>
+  </div>
+</section>
+
+<style>
+  .sprache .wrap { display: flex; flex-direction: column; gap: 40px; }
+  .sprache-karten { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+  .sprache-beispiele { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+  .beispiel { margin: 0; min-width: 0; }
+  .beispiel figcaption { font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--titel); }
+  .beispiel-marke { display: block; font-size: 14px; font-weight: 400; color: var(--text-3); }
+  .zeile { overflow-wrap: anywhere; }
+  .zeile-claude { padding-left: 16px; border-left: 2px solid var(--linie-stark); }
+  .zeile-regie { font-style: italic; }
+  .sprecher { color: var(--titel); }
+  .sprache-hinweis { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-3); max-width: 1000px; }
+</style>
