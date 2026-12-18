@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import mann from '../assets/talmiro-mann-wand.webp';
+import mannZu from '../assets/talmiro-mann-wand-zu.webp';
 // Demo-Videos im Handy-Rahmen. Dateien in public/media/ (erzeugt mit npm run video, siehe README), je Video:
 //   <name>-vorschau.webm|mp4  stumme Vorschau (Schleife, nur bei Sichtbarkeit)
 //   <name>-voll.mp4           Vollfassung mit Ton (wird erst bei Klick geladen)
@@ -69,6 +72,12 @@ const START = VIDEOS[0];
     </div>
     <div class="hero-bild">
       <div class="telefon">
+        <!-- Rein dekorativ: Figur schaut links hinter dem Handy hervor, Wandkante (88 % der Bildbreite) auf der linken Handykante. -->
+        <!-- Lidschlag: kleines Bild nur der Augenpartie (geschlossen), blendet per CSS kurz über das scharfe Standbild. -->
+        <span class="hero-mann" aria-hidden="true">
+          <Image src={mann} alt="" width={438} height={848} quality={90} loading="lazy" decoding="async" />
+          <Image class="hero-mann-zu" src={mannZu} alt="" width={168} height={94} quality={90} loading="lazy" decoding="async" />
+        </span>
         <div class="telefon-schirm mit-video" data-video-schirm>
           <!-- Ohne JavaScript: Vollfassung mit eigenen Steuerelementen und Poster, nichts wird vorab geladen (preload="none").
                Mit JavaScript wechselt das Script auf die stumme Vorschau; die Vollfassung wird erst bei Klick geladen. -->

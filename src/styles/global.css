@@ -390,6 +390,15 @@ html.js .nav .theme-knopf { display: inline-flex; }
   .hero-bild .video-wahl { order: -1; }
   .hero-bild .telefon { max-width: clamp(220px, calc((100vh - 300px) * 480 / 1032 + 28px), 290px); }
 }
+/* Figur hinter dem Handy: Breite 61 % der Handybreite (Höhe ca. 58 % des Handys); Wandkante bei 88 % der Bildbreite auf der linken Handykante. */
+.hero-bild .telefon { position: relative; }
+.hero-mann { position: absolute; z-index: 2; top: 10%; right: 92.7%; width: 61%; display: block; pointer-events: none; user-select: none; }
+.hero-mann img { display: block; width: 100%; height: auto; }
+/* Lidschlag: Augenpartie (168×94 px ab Position 58/124 im 438×848-Bild) liegt deckungsgleich über dem Standbild. */
+.hero-mann .hero-mann-zu { position: absolute; left: 13.24%; top: 14.62%; width: 38.36%; height: auto; opacity: 0; animation: hero-blinzeln 5.5s steps(1, end) 2.5s infinite; }
+@keyframes hero-blinzeln { 0%, 93% { opacity: 0; } 93.01%, 97% { opacity: 1; } 97.01%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-mann .hero-mann-zu { display: none; } }
+@media (max-width: 719px) { .hero-mann { display: none; } }
 .telefon { width: 100%; max-width: 320px; border-radius: 36px; background: var(--telefon-rahmen); padding: 14px; box-shadow: 0 24px 60px var(--schatten-gross); }
 
 /* Abschnitte */
