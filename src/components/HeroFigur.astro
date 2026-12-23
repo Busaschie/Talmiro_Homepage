@@ -8,6 +8,8 @@ import ohneMuetze from '../assets/talmiro-mann-wand-ohne.webp';
 import ohneMuetzeZu from '../assets/talmiro-mann-wand-ohne-zu.webp';
 
 const MUETZE = true;
+// class: Platz der Figur (hero-mann-telefon oder hero-mann-rand, Stile in global.css)
+const { class: platz } = Astro.props as { class?: string };
 
 // zu: Augenpartie (geschlossen), Lage in Pixeln im 438×848-Bild; dieselbe Lage in Prozent steht in global.css
 // (.hero-mann-zu, kein style-Attribut wegen der CSP)
@@ -16,7 +18,7 @@ const figur = MUETZE
   : { bild: ohneMuetze, zu: ohneMuetzeZu, x: 58, y: 124, b: 168, h: 94 };
 ---
 <!-- Ohne JavaScript, ohne WebGL2 oder bei reduzierter Bewegung bleibt das Standbild (Lidschlag dann per CSS). -->
-<span class="hero-mann" aria-hidden="true" data-hero-figur data-muetze={MUETZE ? '1' : '0'} data-zu={[figur.x, figur.y, figur.b, figur.h].join(' ')}>
+<span class:list={['hero-mann', platz]} aria-hidden="true" data-hero-figur data-muetze={MUETZE ? '1' : '0'} data-zu={[figur.x, figur.y, figur.b, figur.h].join(' ')}>
   <Image src={figur.bild} alt="" width={438} height={848} quality={90} loading="lazy" decoding="async" />
   <Image class={MUETZE ? 'hero-mann-zu' : 'hero-mann-zu ohne-muetze'} src={figur.zu} alt="" width={figur.b} height={figur.h} quality={90} loading="lazy" decoding="async" />
 </span>
@@ -136,5 +138,11 @@ void main() {
     new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; pruefe(); }).observe(huelle);
   }
 
-  document.querySelectorAll<HTMLElement>('[data-hero-figur]').forEach((h) => { starte(h).catch(() => {}); });
+  // Erst starten, wenn die Figur zu sehen ist: je nach Breite ist immer nur eine der beiden eingeblendet
+  const warte = new IntersectionObserver((eintraege) => eintraege.forEach((e) => {
+    if (!e.isIntersecting) return;
+    warte.unobserve(e.target);
+    starte(e.target as HTMLElement).catch(() => {});
+  }));
+  document.querySelectorAll<HTMLElement>('[data-hero-figur]').forEach((h) => warte.observe(h));
 </script>

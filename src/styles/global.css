@@ -425,7 +425,18 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .hero-mann .hero-mann-zu { position: absolute; left: 14.16%; top: 14.62%; width: 37.90%; height: auto; opacity: 0; animation: hero-blinzeln 3s steps(1, end) 1.5s infinite; }
 @keyframes hero-blinzeln { 0%, 91% { opacity: 0; } 91.01%, 97% { opacity: 1; } 97.01%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-mann .hero-mann-zu { display: none; } }
-@media (max-width: 719px) { .hero-mann { display: none; } }
+/* Schmal: statt am Handy schaut die Figur rechts vom Bildschirmrand herein, neben den Knöpfen (untereinander, 207 px breit).
+   Wandkante (88 % der Bildbreite) liegt auf dem Bildschirmrand; 24px = Seitenrand von .wrap. */
+.hero-aktion { display: contents; }
+.hero-mann-rand { display: none; }
+@media (max-width: 719px) {
+  .hero-mann-telefon { display: none; }
+  .hero-aktion { position: relative; display: flex; flex-direction: column; gap: 24px; }
+  .hero-aktion .hero-intro { margin-top: 0; }
+  .hero-aktion .hero-knoepfe { flex-direction: column; align-items: flex-start; }
+  .hero-aktion .hero-hinweis { max-width: 210px; }
+  .hero-mann-rand { --mann-b: min(calc((100vw - 239px) / 0.88), 142px); display: block; top: auto; bottom: -20px; width: var(--mann-b); right: calc(-24px - 0.12 * var(--mann-b)); }
+}
 .telefon { width: 100%; max-width: 320px; border-radius: 36px; background: var(--telefon-rahmen); padding: 14px; box-shadow: 0 24px 60px var(--schatten-gross); }
 
 /* Abschnitte */
@@ -521,17 +532,18 @@ html:has(dialog[open]) { overflow: hidden; }
 .kontrolle, .agenten, .pilot, .sprache { background: var(--flaeche); }
 .kontrolle .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
 .kontrolle-kopf { flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px; }
-/* Figur nur, wenn Kopf und Karten nebeneinander stehen (360 + 48 + 560 + Rand) */
-.kontrolle-figur { display: none; align-self: center; width: auto; height: 460px; margin-top: 16px; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
-@media (min-width: 1032px) { .kontrolle-figur { display: block; } }
+/* Figur: schmal direkt unter der Überschrift, ab 1032 px (Kopf und Karten nebeneinander: 360 + 48 + 560 + Rand) unter dem Text */
+.kontrolle-figur { display: block; align-self: center; width: auto; height: 460px; margin-top: 16px; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+@media (max-width: 1031px) {
+  .kontrolle-figur { order: 1; height: 340px; margin-top: 0; }
+  .kontrolle-kopf .einleitung { order: 2; }
+}
 /* Zwei Videos mit passendem Grund; nur das zum Farbschema passende wird angezeigt (Mechanismus wie bei den Variablen) */
 .kontrolle-figur.figur-dunkel { display: none !important; }
 :root[data-theme='dark'] .kontrolle-figur.figur-hell { display: none !important; }
-@media (min-width: 1032px) { :root[data-theme='dark'] .kontrolle-figur.figur-dunkel { display: block !important; } }
+:root[data-theme='dark'] .kontrolle-figur.figur-dunkel { display: block !important; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .kontrolle-figur.figur-hell { display: none !important; }
-}
-@media (prefers-color-scheme: dark) and (min-width: 1032px) {
   :root:not([data-theme]) .kontrolle-figur.figur-dunkel { display: block !important; }
 }
 .kontrolle-raster { flex: 999 1 560px; min-width: 0; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
