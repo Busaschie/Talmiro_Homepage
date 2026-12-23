@@ -31,19 +31,68 @@ const fragen = [
     {fragen.map(([f, a, anker]) => (
       <details id={anker}>
         <summary>{f}</summary>
-        {Array.isArray(a)
-          ? <ul class="faq-liste">{a.map(([t, x]) => <li><strong>{t}:</strong> {x}</li>)}</ul>
-          : typeof a === 'string'
-            ? <p>{a}</p>
-            : 'ziel' in a
-              ? <p>{a.text} „<a href={a.ziel}>{a.linkText}</a>“.</p>
-              : <p>{a.vor} <span class="marke-geplant">In Vorbereitung</span>. {a.nach}</p>}
+        <div class="faq-antwort">
+          {Array.isArray(a)
+            ? <ul class="faq-liste">{a.map(([t, x]) => <li><strong>{t}:</strong> {x}</li>)}</ul>
+            : typeof a === 'string'
+              ? <p>{a}</p>
+              : 'ziel' in a
+                ? <p>{a.text} „<a href={a.ziel}>{a.linkText}</a>“.</p>
+                : <p>{a.vor} <span class="marke-geplant">In Vorbereitung</span>. {a.nach}</p>}
+        </div>
       </details>
     ))}
   </div>
 </section>
 
 <script>
+  // Die Antwort wächst aus der angeklickten Stelle und zieht sich beim Schließen dorthin zurück (per Tastatur: Pfeil links).
+  // Bewusst per Skript statt CSS: Firefox kann die Höhe von <details> nicht weich animieren.
+  // Ohne JavaScript und bei „weniger Bewegung“ klappt <details> wie gewohnt sofort auf und zu.
+  document.querySelectorAll<HTMLDetailsElement>('.faq details').forEach((d) => {
+    const frage = d.querySelector('summary');
+    const antwort = d.querySelector<HTMLElement>('.faq-antwort');
+    if (!frage || !antwort) return;
+    let laufend: Animation[] = [];
+    let ziel = d.open;
+    frage.addEventListener('click', (e) => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();
+      const auf = laufend.length ? !ziel : !d.open;
+      ziel = auf;
+      // Startwerte: bei Klick mitten in der Bewegung vom aktuellen Stand aus weiter
+      const jetzt = getComputedStyle(antwort);
+      const start = laufend.length
+        ? { height: jetzt.height, opacity: jetzt.opacity, transform: jetzt.transform }
+        : auf ? { height: '0px', opacity: '0', transform: 'scale(0.4)' } : { height: `${antwort.offsetHeight}px`, opacity: '1', transform: 'scale(1)' };
+      laufend.forEach((a) => a.cancel());
+      d.open = true;
+      d.classList.toggle('schliesst', !auf);
+      antwort.classList.add('bewegt');
+      const voll = antwort.offsetHeight;
+      const f = frage.getBoundingClientRect();
+      const maus = e.detail > 0;
+      antwort.style.transformOrigin = `${maus ? e.clientX - f.left : 0}px ${maus ? e.clientY - f.bottom : -f.height / 2}px`;
+      const kurve = auf ? 'cubic-bezier(0.3, 0.7, 0.25, 1)' : 'ease-in-out';
+      const dauer = auf ? 600 : 500;
+      const neu = [
+        antwort.animate(
+          [{ height: start.height, transform: start.transform }, { height: auf ? `${voll}px` : '0px', transform: auf ? 'scale(1)' : 'scale(0.4)' }],
+          { duration: dauer, easing: kurve, fill: 'both' },
+        ),
+        antwort.animate([{ opacity: start.opacity }, { opacity: auf ? '1' : '0' }], auf ? { duration: 350, easing: 'ease-out', fill: 'both' } : { duration: 300, delay: 200, easing: 'ease-in', fill: 'both' }),
+      ];
+      laufend = neu;
+      neu[0].onfinish = () => {
+        d.open = auf;
+        d.classList.remove('schliesst');
+        antwort.classList.remove('bewegt');
+        neu.forEach((a) => a.cancel());
+        laufend = [];
+      };
+    });
+  });
+
   // Kommt man über einen Anker (z. B. #faq-daten) auf einen FAQ-Eintrag, öffnet er sich.
   const oeffneAnker = () => {
     const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;

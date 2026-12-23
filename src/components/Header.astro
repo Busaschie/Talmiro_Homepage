@@ -78,7 +78,7 @@ const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
     addEventListener('resize', setzeHoehe);
   }
 
-  // Mobiles Menü (<= 1000 px): Panel unter der Kopfzeile. Ohne JavaScript bleibt die Navigation sichtbar.
+  // Mobiles Menü (<= 1000 px): Karte unter der Kopfzeile, wächst aus dem Menü-Knopf heraus. Ohne JavaScript bleibt die Navigation sichtbar.
   const knopf = document.getElementById('menue-knopf') as HTMLButtonElement | null;
   const text = document.getElementById('menue-text');
   const nav = document.getElementById('hauptnavigation');
@@ -86,6 +86,13 @@ const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
     (window as any).__menue = true;
     const schmal = matchMedia('(max-width: 1000px)');
     const setze = (offen: boolean, fokus = false) => {
+      if (schmal.matches) {
+        // Ursprung der Bewegung: Mitte des Knopfs, bezogen auf die Karte
+        const k = knopf.getBoundingClientRect(), h = kopf.getBoundingClientRect();
+        nav.style.setProperty('--menue-x', `${k.left + k.width / 2 - h.left - nav.offsetLeft}px`);
+        nav.style.setProperty('--menue-y', `${k.top + k.height / 2 - h.top - nav.offsetTop}px`);
+        kopf.classList.add('menue-bewegt');
+      }
       kopf.classList.toggle('is-offen', offen);
       knopf.setAttribute('aria-expanded', String(offen));
       text.textContent = offen ? (kopf.dataset.menueZu ?? 'Menü schließen') : (kopf.dataset.menueAuf ?? 'Menü öffnen');
@@ -104,7 +111,7 @@ const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
       if (knopf.getAttribute('aria-expanded') === 'true' && !kopf.contains(e.target as Node)) setze(false);
     });
     // Wechsel auf > 1000 px
-    schmal.addEventListener('change', () => { if (!schmal.matches) setze(false); });
+    schmal.addEventListener('change', () => { kopf.classList.remove('menue-bewegt'); if (!schmal.matches) setze(false); });
   }
 
   // Design-Umschalter (hell/dunkel). Startwert setzt public/js/reveal-init.js vor dem ersten Rendern.
@@ -122,12 +129,30 @@ const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
     // reagiert auch auf Wechsel durch die Systemeinstellung (reveal-init.js) oder einen anderen Tab
     new MutationObserver(zeige).observe(wurzel, { attributes: true, attributeFilter: ['data-theme'] });
     let timer = 0;
+    let kreisNr = 0;
     themeKnoepfe.forEach((k) =>
       k.addEventListener('click', () => {
-        const neu = wurzel.dataset.theme === 'dark' ? 'light' : 'dark';
-        wurzel.classList.add('theme-wechsel'); // kurze Farbübergänge nur beim Umschalten
-        wurzel.dataset.theme = neu;
-        try { localStorage.setItem('talmiro-theme', neu); } catch { /* Speicher gesperrt: Wahl gilt nur für diese Sitzung */ }
+        const wechsle = () => {
+          const neu = wurzel.dataset.theme === 'dark' ? 'light' : 'dark';
+          wurzel.dataset.theme = neu;
+          try { localStorage.setItem('talmiro-theme', neu); } catch { /* Speicher gesperrt: Wahl gilt nur für diese Sitzung */ }
+        };
+        // Das neue Design breitet sich als Kreis vom Knopf aus (View Transitions, Stil: .theme-kreis in global.css)
+        if (typeof document.startViewTransition === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const r = k.getBoundingClientRect();
+          const x = r.left + r.width / 2, y = r.top + r.height / 2;
+          wurzel.style.setProperty('--kreis-x', `${x}px`);
+          wurzel.style.setProperty('--kreis-y', `${y}px`);
+          wurzel.style.setProperty('--kreis-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+          wurzel.classList.add('theme-kreis');
+          const nr = ++kreisNr;
+          document.startViewTransition(wechsle).finished.finally(() => {
+            if (nr === kreisNr) wurzel.classList.remove('theme-kreis'); // bei schnellem Doppelklick räumt nur der letzte auf
+          });
+          return;
+        }
+        wurzel.classList.add('theme-wechsel'); // sonst kurze Farbübergänge nur beim Umschalten
+        wechsle();
         clearTimeout(timer);
         timer = window.setTimeout(() => wurzel.classList.remove('theme-wechsel'), 300);
       }),

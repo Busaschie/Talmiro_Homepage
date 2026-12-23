@@ -216,6 +216,13 @@ h1, h2, h3 { font-family: var(--font-h); }
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, fill 0.2s ease, stroke 0.2s ease !important;
   }
 }
+/* Design-Wechsel als Kreis vom Knopf aus (View Transitions; Mittelpunkt und Radius setzt Header.astro) */
+.theme-kreis::view-transition-old(root), .theme-kreis::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-kreis::view-transition-new(root) { z-index: 1; animation: theme-kreis 0.6s ease-in-out both; }
+@keyframes theme-kreis {
+  from { clip-path: circle(0 at var(--kreis-x) var(--kreis-y)); }
+  to { clip-path: circle(var(--kreis-r) at var(--kreis-x) var(--kreis-y)); }
+}
 
 .skip { position: absolute; left: 12px; top: -64px; background: var(--skip-bg); color: var(--skip-text); padding: 12px 18px; border-radius: 4px; z-index: 100; text-decoration: none; font-weight: 600; }
 .skip:focus { top: 12px; color: var(--skip-text); }
@@ -246,14 +253,25 @@ html.js .nav .theme-knopf { display: inline-flex; }
   html.js .kopf .kopf-aktionen { display: flex; }
   html.js .kopf .menue-knopf, html.js .kopf .kopf-aktionen .theme-knopf { display: inline-flex; }
   html.js .nav .theme-knopf { display: none; }
-  html.js .kopf .nav { display: none; }
-  /* Panel unter der Kopfzeile */
-  html.js .kopf.is-offen .nav { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0; position: absolute; top: 100%; left: 0; right: 0; padding: 8px 24px 20px; background: var(--kopf-bg-panel); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linie); box-shadow: 0 16px 32px var(--schatten); }
-  html.js .kopf.is-offen .nav a:not(.knopf) { display: flex; align-items: center; min-height: 48px; font-size: 17px; border-bottom: 1px solid var(--linie); }
-  html.js .kopf.is-offen .nav a.knopf { margin-top: 16px; text-align: center; padding: 14px 20px; }
+  /* Karte unter der Kopfzeile; wächst aus dem Menü-Knopf heraus (Ursprung --menue-x/-y setzt Header.astro) */
+  html.js .kopf .nav {
+    display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0;
+    position: absolute; top: calc(100% + 8px); left: 12px; right: 12px; padding: 8px 20px 20px;
+    max-height: calc(100vh - var(--kopf-h, 64px) - 20px); overflow-y: auto; overscroll-behavior: contain;
+    background: var(--karte); /* deckend: ein Weichzeichner wirkt innerhalb der Kopfzeile nicht */
+    border: 1px solid var(--linie); border-radius: 20px; box-shadow: 0 16px 32px var(--schatten);
+    transform-origin: var(--menue-x, 100%) var(--menue-y, 0);
+    visibility: hidden; opacity: 0; transform: scale(0.2);
+  }
+  html.js .kopf.is-offen .nav { visibility: visible; opacity: 1; transform: none; }
+  /* Übergang erst ab der ersten Bedienung, damit beim Laden und Verkleinern des Fensters nichts aufblitzt */
+  html.js .kopf.menue-bewegt .nav { transition: transform 0.4s ease-in-out, opacity 0.25s ease-in 0.15s, visibility 0s 0.4s; }
+  html.js .kopf.menue-bewegt.is-offen .nav { transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.04), opacity 0.25s ease-out, visibility 0s; }
+  html.js .kopf .nav a:not(.knopf) { display: flex; align-items: center; min-height: 48px; font-size: 17px; border-bottom: 1px solid var(--linie); }
+  html.js .kopf .nav a.knopf { margin-top: 16px; text-align: center; padding: 14px 20px; }
 }
 @media (min-width: 1001px) { .menue-knopf, .kopf-aktionen { display: none !important; } }
-@media (prefers-reduced-motion: reduce) { .kopf { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .kopf, html.js .kopf.menue-bewegt .nav, html.js .kopf.menue-bewegt.is-offen .nav { transition: none; } }
 .kopf-innen { max-width: var(--breite); margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .marke { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .marke-bild { display: block; width: 48px; height: 44px; }
@@ -398,7 +416,12 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .hero-bild .telefon { position: relative; }
 .hero-mann { position: absolute; z-index: 2; top: 10%; right: 92.7%; width: 61%; display: block; pointer-events: none; user-select: none; }
 .hero-mann img { display: block; width: 100%; height: auto; }
-/* Lidschlag: Augenpartie (166×100 px ab Position 62/124 im 438×848-Bild) liegt deckungsgleich über dem Standbild. */
+/* Bewegte Fassung (HeroFigur.astro): Zeichenfläche mit 24 px Rand oben und links (bezogen auf 438×848), ersetzt das Standbild. */
+.hero-mann canvas { display: none; position: absolute; right: 0; bottom: 0; width: 105.479%; height: 102.830%; }
+.hero-mann.bewegt canvas { display: block; }
+.hero-mann.bewegt img { visibility: hidden; }
+/* Lidschlag ohne Bewegung: Augenpartie liegt deckungsgleich über dem Standbild (Lage mit und ohne Mütze leicht verschieden). */
+.hero-mann .hero-mann-zu.ohne-muetze { left: 13.24%; width: 38.36%; }
 .hero-mann .hero-mann-zu { position: absolute; left: 14.16%; top: 14.62%; width: 37.90%; height: auto; opacity: 0; animation: hero-blinzeln 3s steps(1, end) 1.5s infinite; }
 @keyframes hero-blinzeln { 0%, 91% { opacity: 0; } 91.01%, 97% { opacity: 1; } 97.01%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-mann .hero-mann-zu { display: none; } }
@@ -539,6 +562,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .faq details { background: var(--karte); outline: 1px solid var(--linie); outline-offset: -1px; border-radius: var(--radius-karte-klein); padding: 20px 24px; }
 .faq summary { font-weight: 600; font-size: 18px; color: var(--titel); cursor: pointer; }
 .faq details p { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+/* Bewegung der Antwort: Skript in Faq.astro. .schliesst: Pfeil dreht sofort zurück, nicht erst am Ende */
+.faq-antwort { display: flow-root; }
+.faq-antwort.bewegt { overflow: hidden; }
+.faq details.schliesst > summary { list-style-type: disclosure-closed; }
 .faq-liste { margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.6; color: var(--text-2); }
 .faq-liste strong { color: var(--titel); }
 .regel p a { white-space: nowrap; }

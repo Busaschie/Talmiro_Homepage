@@ -1,0 +1,140 @@
+---
+// Figur, die links hinter dem Handy hervorschaut (rein dekorativ), in zwei Versionen.
+// Umschalten: MUETZE auf true (Nikolausmütze) oder false (ohne) setzen und neu bauen.
+import { Image } from 'astro:assets';
+import mitMuetze from '../assets/talmiro-mann-wand.webp';
+import mitMuetzeZu from '../assets/talmiro-mann-wand-zu.webp';
+import ohneMuetze from '../assets/talmiro-mann-wand-ohne.webp';
+import ohneMuetzeZu from '../assets/talmiro-mann-wand-ohne-zu.webp';
+
+const MUETZE = true;
+
+// zu: Augenpartie (geschlossen), Lage in Pixeln im 438×848-Bild; dieselbe Lage in Prozent steht in global.css
+// (.hero-mann-zu, kein style-Attribut wegen der CSP)
+const figur = MUETZE
+  ? { bild: mitMuetze, zu: mitMuetzeZu, x: 62, y: 124, b: 166, h: 100 }
+  : { bild: ohneMuetze, zu: ohneMuetzeZu, x: 58, y: 124, b: 168, h: 94 };
+---
+<!-- Ohne JavaScript, ohne WebGL2 oder bei reduzierter Bewegung bleibt das Standbild (Lidschlag dann per CSS). -->
+<span class="hero-mann" aria-hidden="true" data-hero-figur data-muetze={MUETZE ? '1' : '0'} data-zu={[figur.x, figur.y, figur.b, figur.h].join(' ')}>
+  <Image src={figur.bild} alt="" width={438} height={848} quality={90} loading="lazy" decoding="async" />
+  <Image class={MUETZE ? 'hero-mann-zu' : 'hero-mann-zu ohne-muetze'} src={figur.zu} alt="" width={figur.b} height={figur.h} quality={90} loading="lazy" decoding="async" />
+</span>
+
+<script>
+  // Verformt das Standbild weich im Shader: Atmen, Kopfneigung, Lidschlag, wippender Bommel.
+  // Hände und Wandkante (rechts) bleiben fest, damit die Figur weiter am Handy „klebt“.
+  const RAND = 24; // zusätzlicher Platz oben und links für die Kopfbewegung, in Bildpixeln
+  const VS = `#version 300 es
+in vec2 p; out vec2 uv;
+void main() { uv = vec2(p.x, 1.0 - p.y); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+  const FS = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 farbe;
+uniform sampler2D bild, zu; uniform vec4 lage; uniform float t, lid, muetze;
+const float RAND = ${RAND}.0;
+float s(float x) { return smoothstep(0.0, 1.0, x); }
+float huegel(float m, float b) { float d = mod(t - m + 6.0, 12.0) - 6.0; return exp(-(d / b) * (d / b)); }
+void main() {
+  vec2 q = uv * vec2(438.0 + RAND, 848.0 + RAND) - RAND;
+  float w = 6.2831853 * t / 12.0;
+  float frei = 1.0 - s((q.x - 215.0) / 150.0);            // 1 links, 0 an Händen und Wandkante
+  float atem = (1.0 - cos(3.0 * w)) * 0.5;
+  float koerper = frei * s((q.y - 180.0) / 160.0) * (1.0 - s((q.y - 560.0) / 200.0));
+  q.x += (3.5 * atem + 2.5 * sin(w)) * koerper;           // Brustkorb und Arm
+  float kopf = (1.0 - s((q.y - 250.0) / 100.0)) * (1.0 - s((q.x - 306.0) / 26.0));
+  q.y += 3.0 * atem * max(kopf, koerper * 0.8);
+  float bommel = muetze * exp(-dot(q - vec2(276.0, 145.0), q - vec2(276.0, 145.0)) / 1500.0);
+  q -= bommel * vec2(4.0 * sin(w - 0.9) + 1.5 * sin(3.0 * w), 2.0 * sin(2.0 * w));
+  float g = kopf * radians(3.2) * sin(w), c = cos(g), n = sin(g);
+  vec2 d = q - vec2(212.0, 300.0);
+  q = vec2(212.0, 300.0) + vec2(c * d.x + n * d.y, -n * d.x + c * d.y);
+  vec2 e = (q - vec2(152.0, 188.0)) / vec2(78.0, 80.0);
+  float gesicht = s(1.0 - dot(e, e));                     // Gesichtsmitte wandert stärker: wirkt wie Drehen
+  q -= gesicht * vec2(3.5 * sin(w - 0.35) + 1.2, 1.2 * sin(2.0 * w) - 3.5 * huegel(9.0, 0.9));
+  vec2 b = q / vec2(438.0, 848.0);
+  vec2 l = (q - lage.xy) / lage.zw;
+  vec4 f = texture(bild, clamp(b, 0.0, 1.0), -0.7);
+  vec4 z = texture(zu, clamp(l, 0.0, 1.0), -0.7);
+  vec2 inB = step(vec2(0.0), b) * step(b, vec2(1.0)), inL = step(vec2(0.0), l) * step(l, vec2(1.0));
+  f *= inB.x * inB.y;
+  z *= inL.x * inL.y * lid;
+  farbe = z + f * (1.0 - z.a);
+}`;
+
+  function lidschlag(t: number) {
+    const d = ((t + 1.5) % 3) - 0.0; // alle 3 s, erstmals nach 1,5 s
+    if (d < 0.16) return 1;
+    if (d < 0.26) return 1 - (d - 0.16) / 0.1;
+    if (d > 2.92) return (d - 2.92) / 0.08;
+    return 0;
+  }
+
+  async function starte(huelle: HTMLElement) {
+    const [bild, zu] = [...huelle.querySelectorAll('img')];
+    if (!bild || !zu) return;
+    await Promise.all([bild, zu].map((i) => {
+      i.loading = 'eager';
+      return i.complete && i.naturalWidth ? null : new Promise((ok, fehler) => { i.onload = ok; i.onerror = fehler; });
+    }));
+    const flaeche = document.createElement('canvas');
+    const gl = flaeche.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return;
+    const prog = gl.createProgram()!;
+    for (const [art, text] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]] as const) {
+      const sh = gl.createShader(art)!;
+      gl.shaderSource(sh, text); gl.compileShader(sh); gl.attachShader(prog, sh);
+    }
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+    const ort = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(ort); gl.vertexAttribPointer(ort, 2, gl.FLOAT, false, 0, 0);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    [bild, zu].forEach((i, n) => {
+      gl.activeTexture(gl.TEXTURE0 + n);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    });
+    const u = (name: string) => gl.getUniformLocation(prog, name);
+    gl.uniform1i(u('bild'), 0); gl.uniform1i(u('zu'), 1);
+    gl.uniform4fv(u('lage'), (huelle.dataset.zu ?? '').split(' ').map(Number));
+    gl.uniform1f(u('muetze'), Number(huelle.dataset.muetze));
+    const uT = u('t'), uLid = u('lid');
+
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+    let sichtbar = false, lauf = 0, zeit = 0, zuletzt = 0, kaputt = false;
+    const zeichne = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2.5);
+      const b = Math.round(flaeche.clientWidth * dpr), h = Math.round(flaeche.clientHeight * dpr);
+      if (!b || !h) return;
+      if (flaeche.width !== b || flaeche.height !== h) { flaeche.width = b; flaeche.height = h; }
+      gl.viewport(0, 0, b, h);
+      gl.uniform1f(uT, zeit); gl.uniform1f(uLid, lidschlag(zeit));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    const bildlauf = (jetzt: number) => {
+      zeit = (zeit + Math.min((jetzt - zuletzt) / 1000, 0.1)) % 12; zuletzt = jetzt;
+      zeichne();
+      lauf = requestAnimationFrame(bildlauf);
+    };
+    const pruefe = () => {
+      cancelAnimationFrame(lauf);
+      const an = !ruhig.matches && !kaputt;
+      huelle.classList.toggle('bewegt', an);
+      if (an && sichtbar) { zuletzt = performance.now(); lauf = requestAnimationFrame(bildlauf); }
+    };
+    flaeche.addEventListener('webglcontextlost', () => { kaputt = true; pruefe(); });
+    huelle.append(flaeche);
+    ruhig.addEventListener('change', pruefe);
+    new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; pruefe(); }).observe(huelle);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-hero-figur]').forEach((h) => { starte(h).catch(() => {}); });
+</script>
