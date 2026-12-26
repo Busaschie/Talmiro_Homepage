@@ -34,7 +34,7 @@ const beispiele = [
   <div class="wrap">
     <div class="kopfzeile">
       <h2 id="sprache-titel">Sprechen Sie, wie Sie sprechen</h2>
-      <p class="einleitung">Talmiro bedienen Sie im Gespräch mit Claude (Mistral in Vorbereitung). Sie müssen keine festen Sätze oder Befehle lernen: Sagen Sie es so, wie es Ihnen einfällt. Auch Mails müssen Sie nicht ausformulieren.</p>
+      <p class="einleitung">So läuft das freie Gespräch mit Claude: Sie müssen keine festen Sätze oder Befehle lernen. Sagen Sie es so, wie es Ihnen einfällt. Auch Mails müssen Sie nicht ausformulieren.</p>
     </div>
     <div class="spalten sprache-karten">
       {karten.map(([t, x]) => (
@@ -53,6 +53,7 @@ const beispiele = [
         </figure>
       ))}
     </div>
+    <p class="sprache-postfach"><a href="/postfach/">Neu: Ihr E-Mail-Postfach per Sprache. Mehr erfahren&nbsp;<span aria-hidden="true">→</span></a></p>
     <p class="sprache-hinweis">Der Sprachmodus ist eine Funktion der Claude-App; Verfügbarkeit und Umfang legt Anthropic fest. Gesendet wird erst nach Vorschau und Ihrem Ja, danach läuft ein Stopp-Fenster. <a href="#kontrolle">Mehr unter „Sie behalten die Kontrolle“</a>.</p>
   </div>
 </section>
@@ -68,5 +69,7 @@ const beispiele = [
   .zeile-claude { padding-left: 16px; border-left: 2px solid var(--linie-stark); }
   .zeile-regie { font-style: italic; }
   .sprecher { color: var(--titel); }
+  .sprache-postfach { margin: 0; font-size: 16px; line-height: 1.5; }
+  .sprache-postfach a { display: inline-block; padding: 4px 0; text-underline-offset: 4px; }
   .sprache-hinweis { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-3); max-width: 1000px; }
 </style>

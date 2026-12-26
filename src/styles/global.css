@@ -361,14 +361,13 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .hero h1 { margin: 0; font-size: clamp(40px, 8vw, 64px); line-height: 1.1; font-weight: 800; color: var(--titel); }
 .lead { margin: 0; font-size: 20px; line-height: 1.55; color: var(--text-2); max-width: 600px; }
 .hero-knoepfe { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
-/* „Video ansehen“: öffnet das Intro-Overlay */
-.hero-intro { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; min-height: 44px; margin: -16px 0 -8px; padding: 0 4px; border: 0; background: transparent; color: var(--link); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.hero-intro:hover { color: var(--link-hover); }
-.hero-intro[hidden] { display: none; }
-.hero-hinweis { margin: 0; font-size: 14px; color: var(--text-3); }
-/* Hinweis auf den Mail-Konnektor: nur Textlink, Abstand etwas größer als in der Spalte üblich */
-.hero-teaser { margin: 8px 0 0; font-size: 15px; line-height: 1.5; }
-.hero-teaser a { display: inline-block; padding: 4px 0; text-underline-offset: 4px; }
+/* „Video ansehen“ öffnet das Intro-Overlay. Solange der Knopf verborgen ist (ohne JavaScript), steht „So funktioniert es“ da. */
+.hero-intro { gap: 8px; }
+.hero-intro[hidden], .hero-intro:not([hidden]) + .hero-ohne-js { display: none; }
+/* Zeile zur KI-Wahl: wie der Einleitungstext, unterstrichen erst bei Maus und Tastaturfokus */
+.hero-wahl { margin: 4px 0 0; font-size: 19px; line-height: 1.5; text-wrap: balance; }
+.hero-wahl a { display: inline-block; padding: 4px 0; color: var(--text-2); font-weight: 400; text-decoration: none; text-underline-offset: 4px; }
+.hero-wahl a:hover, .hero-wahl a:focus-visible { color: var(--link-hover); text-decoration: underline; }
 /* Video-Auswahl unter dem Handy: schlichte Wörter, das aktive liegt auf einer grauen Pille; darunter nur sein Satz.
    Die Pille ist ein Pseudo-Element, damit sich Breite und Lage der Wörter nicht ändern. Textgrau ist hier --text-2 (Kontrast auf dem Schimmer). */
 .video-wahl { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
@@ -384,7 +383,7 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .video-saetze { display: grid; }
 .video-satz { grid-area: 1 / 1; visibility: hidden; margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-2); }
 .video-satz.aktiv { visibility: visible; }
-.video-dauer { display: block; font-size: 13px; color: var(--text-2); }
+
 .telefon-schirm { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; background: var(--geraet-schirm); }
 .telefon-schirm.mit-video { aspect-ratio: 480 / 1032; background: var(--telefon-rahmen); scroll-margin-top: calc(var(--kopf-h) + 12px); }
 .hero-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; border-radius: inherit; }
@@ -408,9 +407,18 @@ html.js .nav .theme-knopf { display: inline-flex; }
    Schmal bleibt die Auswahl unter dem Video. */
 @media (min-width: 944px) {
   .hero .wrap { padding-top: 28px; }
-  .hero-text { padding-top: 20px; }
+  /* Obere Zeile des Textblocks auf Höhe der Video-Auswahl rechts */
+  .hero-text { padding-top: 6px; }
   .hero-bild .video-wahl { order: -1; }
-  .hero-bild .telefon { max-width: clamp(220px, calc((100vh - 300px) * 480 / 1032 + 28px), 290px); }
+  /* Handybreite nach Fensterhöhe, in schmalen Fenstern auch nach der Breite. Die Figur ragt links um 54 % davon heraus:
+     der Text endet davor. */
+  .hero .wrap { --handy: clamp(242px, min((100vh - 265px) * 480 / 1032 + 28px, 100vw - 705px), 319px); }
+  .hero-bild .telefon { max-width: var(--handy); }
+  .hero-text > *, .hero-text .hero-wahl, .hero-text .hero-knoepfe { max-width: calc(100vw - 240px - 1.037 * var(--handy)); }
+  .hero-text > .lead { max-width: min(600px, 100vw - 240px - 1.037 * var(--handy)); }
+}
+@media (min-width: 944px) and (max-width: 1199px) {
+  .hero-knoepfe .knopf-gross { padding-left: 22px; padding-right: 22px; }
 }
 /* Figur hinter dem Handy: Breite 61 % der Handybreite (Höhe ca. 58 % des Handys); Wandkante bei 88 % der Bildbreite auf der linken Handykante. */
 .hero-bild .telefon { position: relative; }
@@ -425,16 +433,16 @@ html.js .nav .theme-knopf { display: inline-flex; }
 .hero-mann .hero-mann-zu { position: absolute; left: 14.16%; top: 14.62%; width: 37.90%; height: auto; opacity: 0; animation: hero-blinzeln 3s steps(1, end) 1.5s infinite; }
 @keyframes hero-blinzeln { 0%, 91% { opacity: 0; } 91.01%, 97% { opacity: 1; } 97.01%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-mann .hero-mann-zu { display: none; } }
-/* Schmal: statt am Handy schaut die Figur rechts vom Bildschirmrand herein, neben den Knöpfen (untereinander, 207 px breit).
+/* Schmal: statt am Handy schaut die Figur rechts vom Bildschirmrand herein, neben den Knöpfen (untereinander, beide 207 px breit).
    Wandkante (88 % der Bildbreite) liegt auf dem Bildschirmrand; 24px = Seitenrand von .wrap. */
 .hero-aktion { display: contents; }
 .hero-mann-rand { display: none; }
 @media (max-width: 719px) {
   .hero-mann-telefon { display: none; }
-  .hero-aktion { position: relative; display: flex; flex-direction: column; gap: 24px; }
-  .hero-aktion .hero-intro { margin-top: 0; }
-  .hero-aktion .hero-knoepfe { flex-direction: column; align-items: flex-start; }
-  .hero-aktion .hero-hinweis { max-width: 210px; }
+  .hero-aktion { position: relative; display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+  .hero-aktion .hero-knoepfe { flex-direction: column; align-items: stretch; width: 207px; }
+  .hero-aktion .knopf-gross { padding-left: 10px; padding-right: 10px; font-size: 16px; white-space: nowrap; }
+  .hero-aktion .hero-wahl { max-width: 210px; margin: 0; font-size: 18px; }
   .hero-mann-rand { --mann-b: min(calc((100vw - 239px) / 0.88), 142px); display: block; top: auto; bottom: -20px; width: var(--mann-b); right: calc(-24px - 0.12 * var(--mann-b)); }
 }
 .telefon { width: 100%; max-width: 320px; border-radius: 36px; background: var(--telefon-rahmen); padding: 14px; box-shadow: 0 24px 60px var(--schatten-gross); }

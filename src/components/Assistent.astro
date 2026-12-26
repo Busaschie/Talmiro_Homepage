@@ -1,0 +1,65 @@
+---
+// Wahl des KI-Assistenten. Beide Karten entstehen aus demselben Aufbau, damit sie gleichwertig bleiben:
+// nichts empfehlen, nichts abwerten, keine Logos, Markenfarben oder Formen der Anbieter.
+const assistenten = [
+  {
+    titel: 'Claude',
+    marke: 'Verfügbar',
+    // Zwei Sprechblasen, die sich überlappen (Gespräch)
+    icon: '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"></path><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"></path>',
+    anbieter: 'Anthropic, USA',
+    sprechen: 'Im freien Gespräch. Sie hören die Antwort und können jederzeit unterbrechen.',
+    passt: 'Sie am liebsten einfach reden, auch unterwegs.',
+  },
+  {
+    titel: 'Mistral',
+    marke: 'In Vorbereitung',
+    // Mikrofon mit Textzeilen daneben (Diktat)
+    icon: '<rect x="5" y="2" width="6" height="12" rx="3"></rect><path d="M2 11a6 6 0 0 0 12 0"></path><path d="M8 17v5"></path><path d="M17 7h5"></path><path d="M17 12h5"></path><path d="M17 17h3"></path>',
+    anbieter: 'Mistral AI, Frankreich',
+    sprechen: 'Per Diktat. Die Antwort erscheint als Text und wird auf Knopfdruck vorgelesen.',
+    passt: 'Ihnen ein europäischer KI-Anbieter wichtig ist.',
+  },
+];
+---
+<section id="assistent" class="assistent" aria-labelledby="assistent-titel">
+  <div class="wrap">
+    <div class="kopfzeile">
+      <h2 id="assistent-titel">Sie wählen Ihren <span class="nobr">KI-Assistenten</span></h2>
+      <p class="einleitung">Talmiro ist nicht an eine KI gebunden. Ob Ihnen das freie Gespräch wichtig ist oder ein Anbieter aus Europa: Ihre Kandidaten, Aufträge und Abläufe bleiben dieselben.</p>
+    </div>
+    <div class="spalten assistent-karten">
+      {assistenten.map((a) => (
+        <div class="karte-hell">
+          <div class="assistent-kopf">
+            <span class="funk-icon"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={a.icon}></svg></span>
+            <span class="marke-geplant">{a.marke}</span>
+          </div>
+          <h3>{a.titel}</h3>
+          <dl>
+            <div><dt>Anbieter</dt><dd>{a.anbieter}</dd></div>
+            <div><dt>So sprechen Sie</dt><dd>{a.sprechen}</dd></div>
+            <div><dt>Passt zu Ihnen, wenn</dt><dd>{a.passt}</dd></div>
+          </dl>
+        </div>
+      ))}
+    </div>
+    <p class="assistent-stand">Stand der Vorbereitung: Mistral greift auf dieselben Talmiro-Funktionen zu wie Claude. Der Weg vom Lebenslauf bis zum versendeten Profil ist bereits erprobt, die übrigen Abläufe testen wir gerade.</p>
+    <p class="assistent-kasten"><strong>Bei beiden gleich:</strong> Freigabe und Stopp-Fenster sitzen in Talmiro selbst, nicht in der KI. Nichts geht nach außen ohne Ihr Ja. <a href="#kontrolle">Mehr unter „Sie behalten die Kontrolle“</a></p>
+    <p class="assistent-klein">Sie nutzen Ihr eigenes Konto beim jeweiligen Anbieter. Umfang und Verfügbarkeit der Sprachfunktionen legen die Anbieter fest. Talmiro ist unabhängig von Anthropic und Mistral AI.</p>
+  </div>
+</section>
+
+<style>
+  .assistent .wrap { display: flex; flex-direction: column; gap: 40px; }
+  /* Subgrid: Kopf, Titel und die drei Zeilen stehen in beiden Karten auf gleicher Höhe */
+  .assistent-karten .karte-hell { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 16px; min-width: 0; }
+  .assistent-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .assistent-karten dl { display: grid; grid-row: span 3; grid-template-rows: subgrid; margin: 0; }
+  .assistent-karten dt { font-size: 14px; font-weight: 600; color: var(--text-3); }
+  .assistent-karten dd { margin: 4px 0 0; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+  .assistent-stand { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-2); max-width: 1000px; }
+  .assistent-kasten { margin: 0; padding: 20px 24px; border: 1px solid var(--linie-stark); border-radius: var(--radius-karte-klein); font-size: 16px; line-height: 1.6; color: var(--text-2); }
+  .assistent-kasten strong { color: var(--titel); }
+  .assistent-klein { margin: -16px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-3); max-width: 1000px; }
+</style>
