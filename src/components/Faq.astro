@@ -2,6 +2,12 @@
 const fragen = [
   ['Welche KI brauche ich?', 'Heute Claude, Mistral ist in Vorbereitung. Für die Sprachsteuerung und den Chat nutzen Sie die Claude-App von Anthropic mit Ihrem eigenen Konto; Talmiro wird dort als Konnektor eingebunden. Für den Arbeitsalltag empfehlen wir einen der beiden Tarife Pro oder Max. Für die Arbeit mit echten Kandidatendaten empfehlen wir den Team-Tarif mit Auftragsverarbeitung. Die Weboberfläche von Talmiro funktioniert auch ohne Claude-Konto.'],
   ['Worin unterscheiden sich Claude und Mistral?', 'In der Art zu sprechen und beim Anbieter. Mit Claude (Anthropic, USA) führen Sie ein freies Gespräch. Mit Mistral (Mistral AI, Frankreich) diktieren Sie und lassen sich die Antwort auf Knopfdruck vorlesen. Kandidaten, Aufträge und Freigaben in Talmiro sind bei beiden dieselben.'],
+  ['Kann ich mein ChatGPT- oder Gemini-Abo nutzen?', {
+    text: 'Derzeit nicht. Talmiro gibt nicht nur Auskunft: Es legt an, ändert und bereitet den Versand vor. Dafür muss die KI-App zuverlässig mit Talmiro arbeiten können. Was die Anbieter dabei erlauben, hängt von Tarif und Land ab. Wir nehmen nur Assistenten auf, die wir selbst mit Talmiro erprobt haben: heute Claude, Mistral ist in Vorbereitung. Sie möchten lieber ChatGPT oder Gemini nutzen?',
+    linkText: 'Schreiben Sie es uns',
+    ziel: '#pilot',
+    nach: ', das hilft uns bei der Planung.',
+  }],
   ['Wo liegen meine Daten und wie sind sie geschützt?', [
     ['Eigene Instanz', 'Jede Kundin und jeder Kunde bekommt ein eigenes Talmiro mit eigener Datenbank. Andere Kunden sehen Ihre Daten nicht.'],
     ['Verschlüsselt', 'Zugriff nur über eine verschlüsselte Verbindung (HTTPS).'],
@@ -38,7 +44,9 @@ const fragen = [
             : typeof a === 'string'
               ? <p>{a}</p>
               : 'ziel' in a
-                ? <p>{a.text} „<a href={a.ziel}>{a.linkText}</a>“.</p>
+                ? a.nach
+                  ? <p>{a.text} <a href={a.ziel}>{a.linkText}</a>{a.nach}</p>
+                  : <p>{a.text} „<a href={a.ziel}>{a.linkText}</a>“.</p>
                 : <p>{a.vor} <span class="marke-geplant">In Vorbereitung</span>. {a.nach}</p>}
         </div>
       </details>
