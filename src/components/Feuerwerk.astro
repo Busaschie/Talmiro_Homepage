@@ -1,0 +1,274 @@
+---
+// Silvester-Feuerwerk im Hero, nur auf der deutschen Startseite (src/pages/index.astro).
+// Schaltet sich nach Datum selbst ein und aus. Testen: ?feuerwerk=1 (immer, Text nach Mitternacht), ?feuerwerk=0 (aus).
+// Canvas und Gruß entstehen erst im Skript; außerhalb des Zeitraums bleibt die Seite unverändert.
+---
+<script>
+  // Zeitraum in deutscher Zeit (im Winter +01:00), damit unabhängig von der Zeitzone des Besuchers.
+  const BEGINN = Date.parse('2026-12-31T18:00:00+01:00');
+  const MITTERNACHT = Date.parse('2027-01-01T00:00:00+01:00');
+  const ENDE = Date.parse('2027-01-02T00:00:00+01:00');
+  const SCHLUESSEL = 'talmiro-feuerwerk';
+
+  // Ablauf: [Abschuss in s, Art, x (Anteil der Breite), y (Anteil der Höhe), Farbe 0–2].
+  // Zwischen zwei Explosionen liegt mindestens eine halbe Sekunde: höchstens zwei je Sekunde, kein Flackern.
+  type Art = 'kugel' | 'ring' | 'doppelring' | 'palme' | 'weide' | 'stern';
+  const PROGRAMM: [number, Art, number, number, number][] = [
+    [0.2, 'kugel', 0.22, 0.3, 0], [1.0, 'ring', 0.74, 0.22, 1], [1.8, 'palme', 0.46, 0.18, 0],
+    [2.6, 'stern', 0.86, 0.34, 2], [3.3, 'doppelring', 0.14, 0.22, 1], [4.0, 'kugel', 0.62, 0.28, 2],
+    [4.7, 'weide', 0.36, 0.16, 0], [5.5, 'ring', 0.84, 0.2, 0], [6.1, 'kugel', 0.1, 0.36, 1],
+    [6.7, 'palme', 0.68, 0.16, 1], [7.4, 'stern', 0.28, 0.26, 0], [8.1, 'doppelring', 0.56, 0.2, 0],
+    [8.7, 'ring', 0.18, 0.18, 2], [9.3, 'palme', 0.82, 0.24, 2], [10.0, 'weide', 0.5, 0.14, 0],
+  ];
+  // Flugweite, Sinken (px/s²), Brenndauer (s), Länge der Leuchtspur (s), Strichstärke
+  const ARTEN: Record<Art, { weite: number; schwere: number; leben: number; spur: number; dicke: number }> = {
+    kugel: { weite: 1, schwere: 9, leben: 2.2, spur: 0.12, dicke: 2.2 },
+    ring: { weite: 1.15, schwere: 10, leben: 2, spur: 0.07, dicke: 3 },
+    doppelring: { weite: 1.05, schwere: 10, leben: 2.2, spur: 0.07, dicke: 2.8 },
+    palme: { weite: 1.2, schwere: 18, leben: 2.4, spur: 0.25, dicke: 2.6 },
+    weide: { weite: 1.1, schwere: 17, leben: 3, spur: 0.35, dicke: 1.6 },
+    stern: { weite: 1.1, schwere: 8, leben: 2, spur: 0.05, dicke: 3.2 },
+  };
+  const AUFSTIEG = 1; // s
+  const JAHR_AB = 11.6; // die Jahreszahl aus Funken bildet das Finale
+  const JAHR_DAUER = 4;
+  const DAUER = JAHR_AB + JAHR_DAUER;
+  const FARBEN = {
+    dark: ['#E9C46A', '#4FB8B8', '#F3EFE6'],
+    light: ['#A87400', '#0B6666', '#33312D'],
+  };
+
+  const schalter = new URLSearchParams(location.search).get('feuerwerk');
+  const test = schalter === '1';
+  const imZeitraum = () => Date.now() >= BEGINN && Date.now() < ENDE;
+  const hero = document.querySelector<HTMLElement>('.hero');
+
+  if (hero && schalter !== '0' && (test || imZeitraum())) {
+    const gruss = document.createElement('p');
+    gruss.className = 'neujahr';
+    const beschrifte = () => {
+      if (!test && !imZeitraum()) gruss.remove();
+      else gruss.textContent = test || Date.now() >= MITTERNACHT ? 'Ein frohes neues Jahr' : 'Guten Rutsch ins neue Jahr';
+    };
+    beschrifte();
+    hero.prepend(gruss);
+    // Offen gelassene Seite: Text um Mitternacht wechseln, am Ende entfernen.
+    if (!test) {
+      [MITTERNACHT, ENDE].forEach((zeit) => { if (zeit > Date.now()) setTimeout(beschrifte, zeit - Date.now()); });
+      document.addEventListener('visibilitychange', () => { if (gruss.isConnected) beschrifte(); });
+    }
+
+    const reduziert = matchMedia('(prefers-reduced-motion: reduce)');
+    let gezeigt = false;
+    try { gezeigt = !test && sessionStorage.getItem(SCHLUESSEL) !== null; } catch { /* Speicher gesperrt */ }
+
+    const starte = () => {
+      const intro = document.querySelector<HTMLDialogElement>('#intro');
+      // Erst wenn das Intro geschlossen ist (oder gar nicht erscheint).
+      if (intro?.open) intro.addEventListener('close', () => feuerwerk(intro), { once: true });
+      else feuerwerk(intro);
+    };
+
+    const feuerwerk = (intro: HTMLDialogElement | null) => {
+      if (reduziert.matches || (!test && !imZeitraum())) return;
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      canvas.className = 'feuerwerk';
+      canvas.setAttribute('aria-hidden', 'true');
+      hero.append(canvas);
+
+      let breite = 0;
+      let hoehe = 0; // nur der Teil des Heros, der ins Fenster passt: spart Rechenzeit am Handy
+      const messe = () => {
+        breite = hero.clientWidth;
+        // Der Hero beginnt unter der Kopfzeile: deren Höhe zählt nicht zum sichtbaren Teil.
+        hoehe = Math.min(hero.clientHeight, innerHeight - (hero.getBoundingClientRect().top + scrollY));
+        canvas.style.height = `${hoehe}px`;
+        const dichte = Math.min(devicePixelRatio || 1, breite < 720 ? 1.5 : 2);
+        canvas.width = Math.round(breite * dichte);
+        canvas.height = Math.round(hoehe * dichte);
+        ctx.setTransform(dichte, 0, 0, dichte, 0, 0);
+      };
+      messe();
+      const groesse = new ResizeObserver(messe);
+      groesse.observe(hero);
+
+      const anzahl = hero.clientWidth < 720 ? 36 : 72;
+      // Richtungen der Funken je Art (1 = volle Flugweite). zweit: eigene Farbe für den inneren Ring.
+      const form = (art: Art) => Array.from({ length: art === 'weide' ? Math.round(anzahl * 0.75) : anzahl }, (_, n) => {
+        const anteil = n / anzahl;
+        let winkel = anteil * Math.PI * 2;
+        let weite = 1;
+        let zweit = false;
+        if (art === 'kugel' || art === 'weide') {
+          winkel += Math.random() * 0.1;
+          weite = n % 3 === 0 ? 0.4 + Math.random() * 0.25 : 0.75 + Math.random() * 0.25;
+        } else if (art === 'doppelring') {
+          zweit = n % 2 === 0;
+          weite = zweit ? 0.55 : 1;
+        } else if (art === 'palme') {
+          winkel = ((n % 9) / 9) * Math.PI * 2 - 0.2; // neun Wedel
+          weite = 0.45 + (Math.floor(n / 9) / Math.ceil(anzahl / 9)) * 0.55;
+        } else if (art === 'stern') {
+          // Umriss eines fünfzackigen Sterns: zwischen Spitze (1) und Einschnitt (0,42) geradlinig
+          const k = Math.floor(anteil * 10);
+          const u = anteil * 10 - k;
+          const ecke = (i: number) => {
+            const r = i % 2 ? 0.42 : 1;
+            const w = (i / 10) * Math.PI * 2 - Math.PI / 2;
+            return [Math.cos(w) * r, Math.sin(w) * r];
+          };
+          const [ax, ay] = ecke(k);
+          const [bx, by] = ecke(k + 1);
+          return { x: ax + (bx - ax) * u, y: ay + (by - ay) * u, zweit };
+        }
+        let x = Math.cos(winkel) * weite;
+        let y = Math.sin(winkel) * weite;
+        if (art === 'ring') [x, y] = [x * 0.94 + y * 0.14, -x * 0.34 + y * 0.38]; // gekippt
+        return { x, y, zweit };
+      });
+      const raketen = PROGRAMM.map(([start, art, x, y, farbe]) => ({ start, art, x, y, farbe, funken: form(art) }));
+
+      // Jahreszahl: jede Ziffer ist ein Linienzug in einem Feld von 4 × 7, darauf sitzen die Funken in gleichem Abstand.
+      const ZWEI = [0, 1.4, 0.6, 0.3, 2, 0, 3.4, 0.3, 4, 1.6, 3.5, 3, 0, 7, 4, 7];
+      const ZIFFERN = [ZWEI, [2, 0, 3.4, 0.6, 4, 2.2, 4, 4.8, 3.4, 6.4, 2, 7, 0.6, 6.4, 0, 4.8, 0, 2.2, 0.6, 0.6, 2, 0], ZWEI, [0, 0, 4, 0, 1.3, 7]];
+      const punkte = ZIFFERN.flatMap((zug, stelle) => {
+        const ziele: { x: number; y: number; zufall: number }[] = [];
+        for (let i = 0; i + 3 < zug.length; i += 2) {
+          const [x1, y1, x2, y2] = zug.slice(i, i + 4);
+          const schritte = Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 0.55);
+          for (let n = 0; n < schritte; n++) {
+            const u = n / schritte;
+            // Lage in Anteilen der Gesamtbreite (vier Ziffern mit Abstand = 22 Einheiten), Mitte = 0
+            ziele.push({ x: (stelle * 6 + x1 + (x2 - x1) * u - 11) / 22, y: (y1 + (y2 - y1) * u - 3.5) / 22, zufall: Math.random() });
+          }
+        }
+        if (stelle !== 1) ziele.push({ x: (stelle * 6 + zug[zug.length - 2] - 11) / 22, y: (zug[zug.length - 1] - 3.5) / 22, zufall: Math.random() });
+        return ziele;
+      });
+
+      // Platz für die Jahreszahl: unter dem Hero-Text, wenn dort genug frei ist, sonst im oberen Drittel.
+      const jahrOrt = () => {
+        const gross = Math.min(380, breite * 0.78);
+        const text = hero.querySelector('.hero-wahl')?.getBoundingClientRect();
+        const rahmen = hero.getBoundingClientRect();
+        if (text && breite >= 1000) {
+          // Direkt unter dem Text; bei niedrigem Fenster kleiner, damit unten nichts abgeschnitten wird.
+          const oben = text.bottom - rahmen.top + 10;
+          const passt = Math.min(gross, ((hoehe - oben - 8) * 22) / 7);
+          if (passt >= 130) return { x: text.left - rahmen.left + passt / 2, y: oben + (passt * 7) / 44, gross: passt };
+        }
+        return { x: breite / 2, y: hoehe * 0.3, gross };
+      };
+
+      const strich = (x1: number, y1: number, x2: number, y2: number) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      };
+
+      // Alle Positionen folgen aus der Zeit t, unabhängig von der Bildrate.
+      const male = (t: number) => {
+        ctx.clearRect(0, 0, breite, hoehe);
+        ctx.lineCap = 'round';
+        const farben = FARBEN[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'];
+        const radius = Math.max(80, Math.min(170, breite * 0.22));
+        for (const r of raketen) {
+          const art = ARTEN[r.art];
+          const alter = t - r.start;
+          if (alter < 0 || alter > AUFSTIEG + art.leben) continue;
+          const x = r.x * breite;
+          const ziel = r.y * hoehe;
+          ctx.strokeStyle = farben[r.farbe];
+          if (alter < AUFSTIEG) {
+            const bahn = (a: number) => hoehe + (ziel - hoehe) * (1 - (1 - a / AUFSTIEG) ** 2);
+            ctx.globalAlpha = 0.8 * Math.min(1, alter * 4);
+            ctx.lineWidth = 2.5;
+            strich(x, bahn(Math.max(0, alter - 0.07)), x, bahn(alter));
+            continue;
+          }
+          const a = alter - AUFSTIEG;
+          const ort = (zeit: number, f: { x: number; y: number }) => {
+            const weg = radius * art.weite * (1 - Math.exp(-3 * zeit)); // schnell raus, dann bremsen
+            return [x + f.x * weg, ziel + f.y * weg + art.schwere * zeit * zeit] as const; // und sinken
+          };
+          ctx.globalAlpha = Math.min(1, a / 0.15) * (1 - (a / art.leben) ** 2);
+          ctx.lineWidth = art.dicke;
+          for (const f of r.funken) {
+            ctx.strokeStyle = farben[f.zweit ? (r.farbe + 2) % 3 : r.farbe];
+            // Spur über einen Zwischenpunkt, damit lange Spuren der Flugbahn folgen
+            ctx.beginPath();
+            ctx.moveTo(...ort(Math.max(0, a - art.spur), f));
+            ctx.lineTo(...ort(Math.max(0, a - art.spur / 2), f));
+            ctx.lineTo(...ort(a, f));
+            ctx.stroke();
+          }
+        }
+
+        const j = t - JAHR_AB;
+        if (j >= 0) {
+          const { x: mitteX, y: mitteY, gross } = jahrOrt();
+          const auf = 1 - (1 - Math.min(1, j / 1.1)) ** 3; // Funken fliegen an ihren Platz
+          const fall = Math.max(0, j - 2.8); // und rieseln am Ende herab
+          ctx.lineWidth = Math.max(3, gross / 63); // Funkengröße wächst mit der Zahl
+          ctx.strokeStyle = farben[0];
+          ctx.globalAlpha = Math.min(1, j / 0.4) * Math.max(0, 1 - fall / (JAHR_DAUER - 2.8));
+          for (const p of punkte) {
+            const px = mitteX + p.x * gross * auf;
+            const py = mitteY + p.y * gross * auf + fall * fall * (25 + p.zufall * 60);
+            strich(px, py, px, py + 0.5 + fall * 5);
+          }
+        }
+      };
+
+      let t = 0;
+      let zuletzt = 0;
+      let bild = 0;
+      const weg = () => {
+        cancelAnimationFrame(bild);
+        groesse.disconnect();
+        document.removeEventListener('visibilitychange', wechsel);
+        reduziert.removeEventListener('change', weg);
+        canvas.remove();
+      };
+      const schritt = (jetzt: number) => {
+        if (!gezeigt && !test) {
+          gezeigt = true;
+          try { sessionStorage.setItem(SCHLUESSEL, '1'); } catch { /* Speicher gesperrt */ }
+        }
+        // Höchstens 250 ms je Bild: nach einer Pause geht es dort weiter, wo es stand.
+        if (zuletzt && !intro?.open) t += Math.min(0.25, (jetzt - zuletzt) / 1000);
+        zuletzt = jetzt;
+        male(t);
+        if (t < DAUER) bild = requestAnimationFrame(schritt);
+        else {
+          canvas.classList.add('aus'); // sanft ausblenden, dann entfernen
+          setTimeout(weg, 800);
+        }
+      };
+      const wechsel = () => {
+        cancelAnimationFrame(bild);
+        zuletzt = 0;
+        if (!document.hidden && t < DAUER) bild = requestAnimationFrame(schritt);
+      };
+      document.addEventListener('visibilitychange', wechsel);
+      reduziert.addEventListener('change', weg);
+      wechsel();
+    };
+
+    // DOMContentLoaded: bis dahin hat auch das Intro-Skript entschieden, ob es sich öffnet.
+    if (!gezeigt && !reduziert.matches) {
+      if (document.readyState === 'complete') starte();
+      else document.addEventListener('DOMContentLoaded', starte, { once: true });
+    }
+  }
+</script>
+
+<style is:global>
+  /* Liegt im oberen Innenabstand des Heros: eigene Zeile, ohne etwas zu verschieben. */
+  .hero > .neujahr { position: absolute; z-index: 1; top: 6px; left: calc(max(0px, (100% - var(--breite)) / 2) + 24px); right: 24px; margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; letter-spacing: 0.5px; color: var(--titel); }
+  .hero > .feuerwerk { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; pointer-events: none; transition: opacity 0.8s ease; }
+  .hero > .feuerwerk.aus { opacity: 0; }
+</style>
