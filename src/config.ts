@@ -10,3 +10,7 @@ export const STELLEN_DEMO = true;
 
 // Absolute Adresse der Website (Stellenseiten liegen unter /jobs/ und brauchen absolute Links), siehe scripts/make-vorlagen.mjs
 export const SITE = 'https://www.talmiro.de';
+
+// Ab 1. Januar 2027: neuer Preis statt Jahresend-Angebot. Entscheidet das Datum beim Bauen, also danach einmal `npm run build` und dist/ hochladen.
+// Vorher ansehen: Umgebungsvariable STAND_2027=1 (0 = alter Stand).
+export const AB_2027 = process.env.STAND_2027 ? process.env.STAND_2027 === '1' : Date.now() >= Date.parse('2027-01-01T00:00:00+01:00');

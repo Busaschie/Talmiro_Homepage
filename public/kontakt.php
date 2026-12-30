@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Kontaktformular "Pilotplatz anfragen" (talmiro.de).
+ * Kontaktformular "Talmiro kennenlernen" (talmiro.de).
  *
  * - Nimmt nur POST an, funktioniert ohne JavaScript.
  * - Prüft Pflichtfelder, E-Mail-Format, Längen, Zeilenumbrüche (Header-Injection),
@@ -138,7 +138,7 @@ function ratenlimit(array $cfg, bool $eintragen): bool
 
 function sende(array $cfg, string $name, string $email, string $firma, string $nachricht): bool
 {
-    $betreff = 'Pilotplatz-Anfrage von ' . $name;
+    $betreff = 'Talmiro kennenlernen: Nachricht von ' . $name;
     $betreff = function_exists('mb_encode_mimeheader')
         ? mb_encode_mimeheader($betreff, 'UTF-8', 'B', "\r\n")
         : '=?UTF-8?B?' . base64_encode($betreff) . '?=';

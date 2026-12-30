@@ -9,9 +9,9 @@ interface Props { lang?: 'de' | 'en' }
 const { lang = 'de' } = Astro.props;
 const T = lang === 'en'
   ? { start: 'Talmiro – home page', dunkel: 'Switch to dark mode', hell: 'Switch to light mode', menueAuf: 'Open menu', menueZu: 'Close menu', nav: 'Main navigation',
-      funktionen: 'Features', ablauf: 'How it works', sprache: 'AI & Voice', agenten: 'Agents', einblicke: 'Insights', kontrolle: 'Control', faq: 'FAQ', stellen: 'Jobs', cta: 'Request a pilot spot' }
+      funktionen: 'Features', ablauf: 'How it works', sprache: 'AI & Voice', agenten: 'Agents', einblicke: 'Insights', kontrolle: 'Control', faq: 'FAQ', stellen: 'Jobs', cta: 'Get to know Talmiro' }
   : { start: 'Talmiro – zur Startseite', dunkel: 'Dunkles Design einschalten', hell: 'Helles Design einschalten', menueAuf: 'Menü öffnen', menueZu: 'Menü schließen', nav: 'Hauptnavigation',
-      funktionen: 'Funktionen', ablauf: 'Ablauf', sprache: 'KI & Sprache', agenten: 'Agenten', einblicke: 'Einblicke', kontrolle: 'Kontrolle', faq: 'FAQ', stellen: 'Stellen', cta: 'Pilotplatz anfragen' };
+      funktionen: 'Funktionen', ablauf: 'Ablauf', sprache: 'KI & Sprache', agenten: 'Agenten', einblicke: 'Einblicke', kontrolle: 'Kontrolle', faq: 'FAQ', stellen: 'Stellen', cta: 'Talmiro kennenlernen' };
 const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
 // Bildmarke (226x208) wird auf 48x44 px angezeigt.
 ---
@@ -55,7 +55,7 @@ const stellenUrl = lang === 'en' ? '/jobs/en/' : '/jobs/';
       <a href="/#kontrolle">{T.kontrolle}</a>
       <a href="/#faq">{T.faq}</a>
       {STELLEN_IN_NAVIGATION && <a href={stellenUrl}>{T.stellen}</a>}
-      <!-- Desktop: Design-Umschalter rechts vor dem Pilot-Button -->
+      <!-- Desktop: Design-Umschalter rechts vor dem Knopf „Talmiro kennenlernen“ -->
       <button type="button" class="theme-knopf" aria-label={T.dunkel} aria-pressed="false">
         <svg class="ic-mond" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
         <svg class="ic-sonne" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.9" y1="4.9" x2="6.3" y2="6.3"></line><line x1="17.7" y1="17.7" x2="19.1" y2="19.1"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.9" y1="19.1" x2="6.3" y2="17.7"></line><line x1="17.7" y1="6.3" x2="19.1" y2="4.9"></line></svg>

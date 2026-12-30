@@ -13,12 +13,12 @@ const meldungen = [
   ['methode', 'Bitte senden Sie das Formular über die Seite ab.'],
 ];
 ---
-<Base title="Anfrage nicht gesendet – Talmiro" description="Ihre Anfrage konnte nicht gesendet werden." path="/fehler/" noindex>
+<Base title="Nachricht nicht gesendet – Talmiro" description="Ihre Nachricht konnte nicht gesendet werden." path="/fehler/" noindex>
   <div class="text-seite fehler-seite">
     <div class="wrap">
-      <h1>Anfrage nicht gesendet</h1>
+      <h1>Nachricht nicht gesendet</h1>
       {meldungen.map(([id, text]) => <p class="meldung msg" id={id} role="alert">{text}</p>)}
-      <p class="meldung msg-standard">Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.</p>
+      <p class="meldung msg-standard">Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.</p>
       <p>Mit der Zurück-Taste Ihres Browsers bleiben Ihre Eingaben in der Regel erhalten. Wir speichern sie nicht. <a href="/#pilot">Zum Formular</a></p>
       <p>E-Mail: <a href="mailto:info@talmiro.de">info@talmiro.de</a></p>
     </div>
